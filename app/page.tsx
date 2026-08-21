@@ -4,22 +4,28 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, Check, ChevronDown, Database, Github, Linkedin, Mail, Menu, X } from 'lucide-react'
 
 const portfolio = {
-  name: 'Your Name',
-  role: 'Aspiring Data Engineer',
-  location: 'Based in [Your City]',
-  intro: 'I build reliable data systems that turn messy inputs into clear, useful decisions.',
-  bio: 'Curious about the infrastructure behind trustworthy analytics. I enjoy designing pipelines, modeling data, and making complex systems easier to understand.',
-  email: 'your.email@example.com',
+  name: 'Medo Eid',
+  role: 'MIS Student | Aspiring Data Engineer',
+  location: 'University MIS student',
+  intro: 'I’m an MIS student building practical projects in data analysis, databases, Python, and data engineering.',
+  bio: 'I’m building a foundation in programming, databases, SQL, and data concepts through practical projects, dashboards, and continuous learning.',
+  email: 'YOUR_EMAIL',
+  linkedin: 'YOUR_LINKEDIN_URL',
+  github: 'YOUR_GITHUB_URL',
   projects: [
-    { title: 'Project name', type: 'Data pipeline · Analytics', description: 'A short description of the problem, the system you built, and the outcome it enabled.', stack: ['Python', 'SQL', 'dbt'], status: 'Case study available', link: '#' },
-    { title: 'Project name', type: 'Warehouse · Modeling', description: 'A short description of the problem, the system you built, and the outcome it enabled.', stack: ['PostgreSQL', 'Airflow', 'Docker'], status: 'Case study available', link: '#' },
-    { title: 'Project name', type: 'Data quality · Automation', description: 'A short description of the problem, the system you built, and the outcome it enabled.', stack: ['Python', 'Great Expectations', 'AWS'], status: 'Case study available', link: '#' },
+    { title: 'AdventureWorks Sales Dashboard', type: 'DATA ANALYSIS · BUSINESS INTELLIGENCE', description: 'Interactive sales dashboard built using AdventureWorks data to analyze sales performance, products, territories, and key business metrics.', stack: ['Power BI', 'SQL Server', 'Power Query'], status: 'Practical project', link: '' },
+    { title: 'University Management System', type: 'SOFTWARE · OOP', description: 'A university management system designed to manage students, courses, and related operations using object-oriented programming.', stack: ['Java', 'OOP'], status: 'Practical project', link: '' },
+    { title: 'Data Analysis Project', type: 'DATA ANALYSIS', description: 'A practical data analysis project focused on cleaning, exploring, and extracting insights from a real dataset.', stack: ['Python', 'Pandas'], status: 'Practical project', link: '' },
   ],
-  certifications: ['Certification or course name', 'Certification or course name', 'Certification or course name'],
+  certifications: [
+    { name: 'Certificate Name', organization: 'Organization', date: 'Completion Date' },
+    { name: 'Certificate Name', organization: 'Organization', date: 'Completion Date' },
+    { name: 'Certificate Name', organization: 'Organization', date: 'Completion Date' },
+  ],
   skills: [
-    ['Languages', 'Python', 'SQL', 'Bash'],
-    ['Data systems', 'PostgreSQL', 'dbt', 'Apache Airflow', 'Spark'],
-    ['Cloud & tools', 'AWS', 'Docker', 'Git', 'Linux'],
+    ['Programming', 'Python', 'Java', 'C++'],
+    ['Data & Databases', 'SQL', 'SQL Server', 'PostgreSQL', 'Power BI', 'Excel', 'Power Query', 'Pandas'],
+    ['Tools', 'Git', 'GitHub', 'Docker', 'VS Code'],
   ],
 }
 
@@ -44,7 +50,7 @@ function ProjectCard({ project, index }: { project: typeof portfolio.projects[nu
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <div className="tag-list">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
-        <a href={project.link} className="project-link">View case study <ArrowUpRight size={15} /></a>
+        {project.link ? <a href={project.link} className="project-link">View case study <ArrowUpRight size={15} /></a> : <span className="project-link placeholder-note">Case study link to be added</span>}
       </div>
     </article>
   )
@@ -76,17 +82,17 @@ export default function Page() {
       </header>
       {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">{navItems.map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}<ArrowUpRight size={16} /></a>)}</nav>}
 
-      <section id="about" className="hero section-wrap"><div className="hero-copy"><p className="eyebrow">{portfolio.role} <span className="availability"><i /> Open to opportunities</span></p><h1>{portfolio.intro}</h1><p className="hero-bio">{portfolio.bio}</p><div className="hero-actions"><a className="button-primary" href="#projects">Explore my work <ArrowUpRight size={16} /></a><a className="text-link" href={`mailto:${portfolio.email}`}>Send an email <Mail size={15} /></a></div></div><div className="hero-aside"><div className="signal-mark"><span>DATA</span><div className="signal-lines">{Array.from({ length: 7 }).map((_, i) => <i key={i} style={{ width: `${40 + i * 9}%` }} />)}</div><span>ENGINEERING</span></div><p>{portfolio.location}<br />Focused on the systems behind the insight.</p></div></section>
+      <section id="about" className="hero section-wrap"><div className="hero-copy"><p className="eyebrow">MIS student <span className="availability"><i /> Open to learning</span></p><h1>{portfolio.role}</h1><p className="hero-bio">{portfolio.intro}</p><div className="hero-actions"><a className="button-primary" href="#projects">Explore my work <ArrowUpRight size={16} /></a><a className="text-link" href={`mailto:${portfolio.email}`}>Send an email <Mail size={15} /></a></div></div><div className="hero-aside"><div className="signal-mark"><span>DATA</span><div className="signal-lines">{Array.from({ length: 7 }).map((_, i) => <i key={i} style={{ width: `${40 + i * 9}%` }} />)}</div><span>ENGINEERING</span></div><p>{portfolio.location}<br />Focused on the systems behind the insight.</p></div></section>
 
-      <section id="projects" className="section-wrap content-section"><div className="section-heading"><SectionLabel>Selected work</SectionLabel><h2>Projects that make data useful.</h2><p>Hands-on work across ingestion, transformation, orchestration, and the habits that keep data dependable.</p></div><div className="projects-grid">{portfolio.projects.map((project, index) => <ProjectCard key={`${project.title}-${index}`} project={project} index={index} />)}</div></section>
+      <section id="projects" className="section-wrap content-section"><div className="section-heading"><SectionLabel>Selected work</SectionLabel><h2>Projects that make data useful.</h2><p>Practical university projects and hands-on work across analysis, databases, programming, and data tools.</p></div><div className="projects-grid">{portfolio.projects.map((project, index) => <ProjectCard key={`${project.title}-${index}`} project={project} index={index} />)}</div></section>
 
-      <section id="approach" className="section-wrap approach-section"><div className="approach-intro"><SectionLabel>Working approach</SectionLabel><h2>Build for clarity.<br /><em>Operate with care.</em></h2></div><div className="approach-list"><div><span>01</span><div><h3>Understand the shape</h3><p>Start with the question, the source, and the people who need the result. Good systems begin with context.</p></div></div><div><span>02</span><div><h3>Make the flow visible</h3><p>Model transformations deliberately and document the decisions that make a pipeline trustworthy.</p></div></div><div><span>03</span><div><h3>Leave it better</h3><p>Add tests, observability, and simple runbooks so the next person can operate what you built.</p></div></div></div></section>
+      <section id="approach" className="section-wrap approach-section"><div className="approach-intro"><SectionLabel>How I learn &amp; build</SectionLabel><h2>Learn with intent.<br /><em>Build with purpose.</em></h2></div><div className="approach-list"><div><span>01</span><div><h3>Learn the fundamentals</h3><p>Build a strong foundation in programming, databases, SQL, and data concepts.</p></div></div><div><span>02</span><div><h3>Build practical projects</h3><p>Turn what I learn into real projects and dashboards instead of relying only on tutorials.</p></div></div><div><span>03</span><div><h3>Keep improving</h3><p>Explore new tools and gradually move toward data engineering and more advanced data workflows.</p></div></div></div></section>
 
-      <section className="section-wrap toolkit-section"><div><SectionLabel>Toolkit</SectionLabel><h2>Tools I use to<br />solve problems.</h2></div><div className="skills-grid">{portfolio.skills.map(([heading, ...items]) => <div key={heading}><h3>{heading}</h3>{items.map((item) => <p key={item}>{item}<Check size={14} /></p>)}</div>)}</div></section>
+      <section className="section-wrap toolkit-section"><div><SectionLabel>Skills &amp; tools</SectionLabel><h2>Skills I use to<br />keep learning.</h2></div><div className="skills-grid">{portfolio.skills.map(([heading, ...items]) => <div key={heading}><h3>{heading}</h3>{items.map((item) => <p key={item}>{item}<Check size={14} /></p>)}</div>)}</div></section>
 
-      <section className="section-wrap credentials-section"><div><SectionLabel>Learning in public</SectionLabel><h2>Always building<br />the foundation.</h2></div><div className="credentials-list">{portfolio.certifications.map((item, i) => <div key={`${item}-${i}`}><span>0{i + 1}</span><p>{item}</p><span className="placeholder-note">Add details</span></div>)}</div></section>
+      <section className="section-wrap credentials-section"><div><SectionLabel>Learning in public</SectionLabel><h2>Always building<br />the foundation.</h2></div><div className="credentials-list">{portfolio.certifications.map((item, i) => <div key={`${item.name}-${i}`}><span>0{i + 1}</span><p>{item.name}<small>{item.organization} · {item.date}</small></p><span className="placeholder-note">Placeholder</span></div>)}</div></section>
 
-      <section id="contact" className="section-wrap contact-section"><SectionLabel>Contact</SectionLabel><div className="contact-content"><h2>Have a data problem<br />worth exploring?</h2><a className="button-primary" href={`mailto:${portfolio.email}`}>Start a conversation <ArrowUpRight size={16} /></a><p>Whether you&apos;re hiring, collaborating, or just comparing notes, I&apos;d be glad to hear from you.</p></div><div className="contact-details"><button onClick={copyEmail} aria-label="Copy email address">{copied ? <Check size={15} /> : <Mail size={15} />}{copied ? 'Copied' : portfolio.email}</button><a href="#">LinkedIn <ArrowUpRight size={14} /></a><a href="#">GitHub <ArrowUpRight size={14} /></a></div></section>
+      <section id="contact" className="section-wrap contact-section"><SectionLabel>Contact</SectionLabel><div className="contact-content"><h2>Have a data problem<br />worth exploring?</h2><a className="button-primary" href={`mailto:${portfolio.email}`}>Start a conversation <ArrowUpRight size={16} /></a><p>Whether you&apos;re hiring, collaborating, or just comparing notes, I&apos;d be glad to hear from you.</p></div><div className="contact-details"><button onClick={copyEmail} aria-label="Copy email address">{copied ? <Check size={15} /> : <Mail size={15} />}{copied ? 'Copied' : portfolio.email}</button><a href={portfolio.linkedin === 'YOUR_LINKEDIN_URL' ? undefined : portfolio.linkedin}>LinkedIn <ArrowUpRight size={14} /></a><a href={portfolio.github === 'YOUR_GITHUB_URL' ? undefined : portfolio.github}>GitHub <ArrowUpRight size={14} /></a></div></section>
       <footer className="site-footer"><span>© 2026 {portfolio.name}</span><span>Designed &amp; built with intention.</span><a href="#about">Back to top ↑</a></footer>
     </main>
   )
