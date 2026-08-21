@@ -1,33 +1,56 @@
-# mohamed-eid-portfolio
+## 🌐 Personal Portfolio
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+«MIS Student | Aspiring Data Engineer»
 
-## Built with v0
+🔗 "View Live Portfolio →" (https://mohamed-eid-portfolio.vercel.app/)
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
+## About Me
 
-[Continue working on v0 →](https://v0.app/chat/projects/prj_dJsUpWWZMZFXnPXA59ZHXsvxkj5Q)
+A personal portfolio website for Mohamed Eid, an MIS student and aspiring Data Engineer.
 
-## Getting Started
+The portfolio showcases my technical skills, projects, learning journey, and professional development.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-```
+- Modern and responsive dark-themed design
+- Personal introduction and professional profile
+- Skills & Tools section
+- Featured projects section
+- Learning & development journey
+- Certifications section
+- Contact section
+- Links to GitHub and LinkedIn
+- Responsive layout for different screen sizes
+- Smooth and minimal user interactions
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Portfolio Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Hero — Introduction, role, and primary actions
+- About — Personal background and career direction
+- Skills & Tools — Programming, data, databases, and development tools
+- Projects — Selected projects and practical work
+- How I Learn & Build — Learning approach and development journey
+- Certifications — Certificates and professional development
+- Contact — Ways to connect
 
-## Learn More
+## Tech Stack
 
-To learn more, take a look at the following resources:
+- Next.js
+- React
+- Tailwind CSS
+- Git & GitHub
+- Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+## AI-Assisted Development
+
+The initial UI and project structure were created with V0 by Vercel, then customized and refined with my own content, projects, and information.
+
+## Deployment
+
+The portfolio is deployed and hosted using Vercel.
+
+## Author
+
+- Mohamed Eid
+
+- MIS Student | Aspiring Data Engineer
