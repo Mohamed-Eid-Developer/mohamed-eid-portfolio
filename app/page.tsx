@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Check, ChevronDown, Database, Github, Linkedin, Mail, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Check, Database, Mail, Menu, X } from 'lucide-react'
 
 const portfolio = {
   name: 'Medo Eid',
