@@ -4,14 +4,14 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, Check, Database, Mail, Menu, X } from 'lucide-react'
 
 const portfolio = {
-  name: 'Medo Eid',
+  name: 'Mohamed Eid',
   role: 'MIS Student | Aspiring Data Engineer',
   location: 'University MIS student',
   intro: 'I’m an MIS student building practical projects in data analysis, databases, Python, and data engineering.',
   bio: 'I’m building a foundation in programming, databases, SQL, and data concepts through practical projects, dashboards, and continuous learning.',
-  email: 'YOUR_EMAIL',
-  linkedin: 'YOUR_LINKEDIN_URL',
-  github: 'YOUR_GITHUB_URL',
+  email: 'eidm73354@gmail.com',
+  linkedin: 'http://www.linkedin.com/in/mohammed-eid-82193a304',
+  github: 'https://github.com/Mohamed-Eid-Developer',
   projects: [
     { title: 'AdventureWorks Sales Dashboard', type: 'DATA ANALYSIS · BUSINESS INTELLIGENCE', description: 'Interactive sales dashboard built using AdventureWorks data to analyze sales performance, products, territories, and key business metrics.', stack: ['Power BI', 'SQL Server', 'Power Query'], status: 'Practical project', link: '' },
     { title: 'University Management System', type: 'SOFTWARE · OOP', description: 'A university management system designed to manage students, courses, and related operations using object-oriented programming.', stack: ['Java', 'OOP'], status: 'Practical project', link: '' },
