@@ -13,9 +13,7 @@ const portfolio = {
   linkedin: 'http://www.linkedin.com/in/mohammed-eid-82193a304',
   github: 'https://github.com/Mohamed-Eid-Developer',
   projects: [
-    { title: 'AdventureWorks Sales Dashboard', type: 'DATA ANALYSIS · BUSINESS INTELLIGENCE', description: 'Interactive sales dashboard built using AdventureWorks data to analyze sales performance, products, territories, and key business metrics.', stack: ['Power BI', 'SQL Server', 'Power Query'], status: 'Practical project', link: '' },
-    { title: 'University Management System', type: 'SOFTWARE · OOP', description: 'A university management system designed to manage students, courses, and related operations using object-oriented programming.', stack: ['Java', 'OOP'], status: 'Practical project', link: '' },
-    { title: 'Data Analysis Project', type: 'DATA ANALYSIS', description: 'A practical data analysis project focused on cleaning, exploring, and extracting insights from a real dataset.', stack: ['Python', 'Pandas'], status: 'Practical project', link: '' },
+    { title: 'Titanic Survival Prediction & Data Analysis', type: 'DATA ANALYSIS · MACHINE LEARNING', description: 'An end-to-end data analysis and machine learning project exploring the Titanic dataset to uncover key survival factors using Python.', stack: ['Python', 'Pandas', 'Seaborn', 'Scikit-Learn'], status: 'Practical project', link: 'https://github.com/Mohamed-Eid-Developer/Titanic-Data-Analysis' },
   ],
   certifications: [
     { name: 'Certificate Name', organization: 'Organization', date: 'Completion Date' },
