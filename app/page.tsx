@@ -13,9 +13,7 @@ const portfolio = {
   linkedin: 'http://www.linkedin.com/in/mohammed-eid-82193a304',
   github: 'https://github.com/Mohamed-Eid-Developer',
   projects: [
-    { title: 'AdventureWorks Sales Dashboard', type: 'DATA ANALYSIS · BUSINESS INTELLIGENCE', description: 'Interactive sales dashboard built using AdventureWorks data to analyze sales performance, products, territories, and key business metrics.', stack: ['Power BI', 'SQL Server', 'Power Query'], status: 'Practical project', link: '' },
-    { title: 'University Management System', type: 'SOFTWARE · OOP', description: 'A university management system designed to manage students, courses, and related operations using object-oriented programming.', stack: ['Java', 'OOP'], status: 'Practical project', link: '' },
-    { title: 'Data Analysis Project', type: 'DATA ANALYSIS', description: 'A practical data analysis project focused on cleaning, exploring, and extracting insights from a real dataset.', stack: ['Python', 'Pandas'], status: 'Practical project', link: '' },
+    { title: 'Titanic Survival Prediction & Data Analysis', type: 'DATA ANALYSIS · MACHINE LEARNING', description: 'An end-to-end data analysis project exploring the Titanic dataset. Performed EDA and data cleaning using Pandas, and uncovered key survival factors using Seaborn and Scikit-Learn.', stack: ['Python', 'Pandas', 'Seaborn', 'Scikit-Learn'], status: 'Practical project', link: 'https://github.com/Mohamed-Eid-Developer/Titanic-Data-Analysis', image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/survival_gender-C6G6CQGk9YgBzIvsqeFDWEBfNSjXm7.png' },
   ],
   certifications: [
     { name: 'Certificate Name', organization: 'Organization', date: 'Completion Date' },
@@ -37,22 +35,22 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 function ProjectCard({ project, index }: { project: typeof portfolio.projects[number]; index: number }) {
   return (
-    <article className="project-card group">
+    <a className="project-card group" href={project.link || undefined} target="_blank" rel="noreferrer">
       <div className="project-topline"><span>0{index + 1}</span><span>{project.status}</span></div>
-      <div className="project-visual" aria-hidden="true">
-        <div className="visual-grid" />
-        <div className="pipeline-node node-a" /><div className="pipeline-node node-b" /><div className="pipeline-node node-c" />
-        <div className="pipeline-line line-a" /><div className="pipeline-line line-b" />
-        <Database className="visual-icon" size={25} strokeWidth={1.2} />
+      <div className="project-visual">
+        {project.image ? <img src={project.image} alt={`${project.title} preview`} /> : <><div className="visual-grid" />
+          <div className="pipeline-node node-a" /><div className="pipeline-node node-b" /><div className="pipeline-node node-c" />
+          <div className="pipeline-line line-a" /><div className="pipeline-line line-b" />
+          <Database className="visual-icon" size={25} strokeWidth={1.2} /></>}
       </div>
       <div className="project-copy">
         <p className="eyebrow">{project.type}</p>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <div className="tag-list">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
-        {project.link ? <a href={project.link} className="project-link">View case study <ArrowUpRight size={15} /></a> : <span className="project-link placeholder-note">Case study link to be added</span>}
+        <span className="project-link">View case study <ArrowUpRight size={15} /></span>
       </div>
-    </article>
+    </a>
   )
 }
 
