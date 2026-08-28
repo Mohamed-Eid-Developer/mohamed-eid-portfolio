@@ -17,6 +17,13 @@ const portfolio = {
     ['Programming', 'Python', 'Java', 'C++'],
     ['Tools', 'Git', 'GitHub', 'VS Code'],
   ],
+  certifications: [
+    { title: 'Freelancing Basics', organization: 'ITI Platform / Mahara-Tech', date: '24/08/26', image: '/certificates/freelancing-basics.png' },
+    { title: 'AZ-104: Prerequisites for Azure administrators', organization: 'Microsoft', date: 'August 19, 2026', image: '/certificates/azure-administrators.png' },
+    { title: 'AI Fundamentals', organization: 'Google · Coursera', date: 'Aug 19, 2026', image: '/certificates/ai-fundamentals.png' },
+    { title: 'Digital Safety and Security Awareness', organization: 'Cisco Networking Academy', date: '24 Aug 2026', image: '/certificates/digital-safety.png' },
+    { title: 'Python programming language', organization: 'Mind Luster', date: '2026-08-23', credentialId: '0c046a0c', image: '/certificates/python-programming.jpg' },
+  ],
 }
 
 const navItems = ['About', 'Skills', 'Projects', 'Experience', 'Education', 'Certifications', 'Contact']
@@ -25,6 +32,17 @@ function SectionLabel({ children }: { children: React.ReactNode }) { return <p c
 
 function ProjectCard({ project }: { project: typeof portfolio.projects[number] }) {
   return <a className="project-card group" href={project.link} target="_blank" rel="noreferrer"><div className="project-topline"><span>01</span><span>Practical project</span></div><div className="project-visual"><img src={project.image} alt={`${project.title} preview`} /></div><div className="project-copy"><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div><span className="project-link">View case study <ArrowUpRight size={15} /></span></div></a>
+}
+
+function CertificateGallery() {
+  const [selected, setSelected] = useState<typeof portfolio.certifications[number] | null>(null)
+  return <>
+    <div className="certificate-grid">{portfolio.certifications.map((certificate) => <article className="certificate-card" key={certificate.title}>
+      <button className="certificate-preview" onClick={() => setSelected(certificate)} aria-label={`View ${certificate.title}`}><img src={certificate.image} alt={`${certificate.title} certificate`} /></button>
+      <div className="certificate-copy"><p className="eyebrow">{certificate.organization}</p><h3>{certificate.title}</h3>{certificate.date && <p className="certificate-meta">{certificate.date}</p>}{certificate.credentialId && <p className="certificate-meta">Credential ID: {certificate.credentialId}</p>}<button className="text-link" onClick={() => setSelected(certificate)}>View Certificate <ArrowUpRight size={14} /></button></div>
+    </article>)}</div>
+    {selected && <div className="certificate-modal" role="dialog" aria-modal="true" aria-label={`${selected.title} certificate`} onClick={() => setSelected(null)}><div className="certificate-modal-inner" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelected(null)} aria-label="Close certificate">×</button><img src={selected.image} alt={`${selected.title} certificate full view`} /><div><p className="eyebrow">{selected.organization}</p><h3>{selected.title}</h3></div></div></div>}
+  </>
 }
 
 export default function Page() {
@@ -44,7 +62,7 @@ export default function Page() {
     <section id="experience" className="section-wrap approach-section"><div className="approach-intro"><SectionLabel>Data Engineering Workflow</SectionLabel><h2>From source<br /><em>to insight.</em></h2></div><div className="workflow-list"><div><span>01</span><h3>Data Sources</h3><p>Structured files, databases, and real-world datasets.</p></div><div><span>02</span><h3>ETL / Data Processing</h3><p>Clean, transform, and prepare data with Python and SQL.</p></div><div><span>03</span><h3>Data Warehouse</h3><p>Organize reliable data for repeatable analysis.</p></div><div><span>04</span><h3>Analytics → Dashboard</h3><p>Turn prepared data into clear business insights.</p></div></div></section>
     <section className="section-wrap toolkit-section"><div><SectionLabel>Skills &amp; tools</SectionLabel><h2>Growing a practical<br />technical toolkit.</h2></div><div className="skills-grid">{portfolio.skills.map(([heading, ...items]) => <div key={heading}><h3>{heading}</h3>{items.map((item) => <p key={item}>{item}<Check size={14} /></p>)}</div>)}</div></section>
     <section id="education" className="section-wrap credentials-section"><div><SectionLabel>Education</SectionLabel><h2>Learning the systems<br />behind the business.</h2></div><div className="education-copy"><h3>MIS Student</h3><p>University Management Information Systems program</p><span>Current student · Building toward data-focused opportunities</span></div></section>
-    <section id="certifications" className="section-wrap credentials-section"><div><SectionLabel>Certifications</SectionLabel><h2>Learning in public<br />and staying curious.</h2></div><div className="empty-state"><p>No certifications added yet.</p><span>Certificates will be listed here as they are completed.</span></div></section>
+    <section id="certifications" className="section-wrap credentials-section"><div><SectionLabel>Certifications</SectionLabel><h2>Learning in public<br />and staying curious.</h2></div><CertificateGallery /></section>
     <section className="section-wrap activity-section"><SectionLabel>Experience &amp; Activities</SectionLabel><h2>Opportunities I&apos;m<br />working toward.</h2><div className="activity-row"><div><strong>Hackathons &amp; technical events</strong><span>Upcoming</span></div><div><strong>Training programs &amp; competitions</strong><span>In Progress</span></div><div><strong>Relevant experience</strong><span>To be added</span></div></div></section>
     <section id="contact" className="section-wrap contact-section"><SectionLabel>Contact</SectionLabel><div className="contact-content"><h2>Let&apos;s connect on<br />something useful.</h2><a className="button-primary" href={`mailto:${portfolio.email}`}>Send an email <Mail size={16} /></a><p>Open to internship, junior, and learning opportunities in data.</p></div><div className="contact-details"><button onClick={copyEmail} aria-label="Copy email address">{copied ? <Check size={15} /> : <Mail size={15} />}{copied ? 'Copied' : portfolio.email}</button><a href={portfolio.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a><a href={portfolio.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a></div></section>
     <footer className="site-footer"><span>© 2026 {portfolio.name}</span><span>Designed &amp; built with intention.</span><a href="#about">Back to top ↑</a></footer>
