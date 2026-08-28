@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Check, Mail, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Mail, Menu, Pencil, X } from 'lucide-react'
 
 const portfolio = {
   name: 'Mohamed Eid',
@@ -12,10 +12,19 @@ const portfolio = {
   github: 'https://github.com/Mohamed-Eid-Developer',
   projects: [{ title: 'Titanic Survival Prediction & Data Analysis', type: 'DATA ANALYSIS · MACHINE LEARNING', description: 'An end-to-end data analysis project exploring the Titanic dataset. Performed EDA and data cleaning using Pandas, and uncovered key survival factors using Seaborn and Scikit-Learn.', stack: ['Python', 'Pandas', 'Seaborn', 'Scikit-Learn'], link: 'https://github.com/Mohamed-Eid-Developer/Titanic-Data-Analysis', image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/survival_gender-C6G6CQGk9YgBzIvsqeFDWEBfNSjXm7.png' }],
   skills: [
-    ['Data Engineering', 'Python', 'SQL', 'Data Warehousing', 'ETL', 'Docker', 'Kafka', 'Hadoop'],
-    ['Data Analysis & BI', 'Pandas', 'NumPy', 'Power BI', 'Tableau', 'Excel', 'Power Query'],
-    ['Programming', 'Python', 'Java', 'C++'],
-    ['Tools', 'Git', 'GitHub', 'VS Code'],
+    { name: 'Python (Programming Language)', category: 'Tools & Technology', group: 'Programming & Tools', source: 'Mind Luster', mark: 'PY' },
+    { name: 'SQL Server', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'ITI' },
+    { name: 'DAX', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'ITI' },
+    { name: 'Power BI', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'ITI' },
+    { name: 'Microsoft Excel', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'ITI' },
+    { name: 'Tableau', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'ITI' },
+    { name: 'Microsoft Azure', category: 'Tools & Technology', group: 'Data Engineering', source: 'Microsoft', mark: 'M' },
+    { name: 'Data Modeling', category: 'Industry Knowledge', group: 'Data Engineering', source: 'ITI', mark: 'ITI' },
+    { name: 'Data Preparation', category: 'Industry Knowledge', group: 'Data Engineering', source: 'ITI', mark: 'ITI' },
+    { name: 'Data Cleaning', category: 'Industry Knowledge', group: 'Data Engineering', source: 'ITI', mark: 'ITI' },
+    { name: 'Statistics', category: 'Industry Knowledge', group: 'Foundational Concepts', source: 'ITI', mark: 'ITI' },
+    { name: 'Business Intelligence (BI)', category: 'Industry Knowledge', group: 'Foundational Concepts', source: 'ITI', mark: 'ITI' },
+    { name: 'Business', category: 'Industry Knowledge', group: 'Foundational Concepts', source: 'Alexandria University', mark: 'AU' },
   ],
   certifications: [
     { title: 'Freelancing Basics', organization: 'ITI Platform / Mahara-Tech', date: '24/08/26', image: '/certificates/freelancing-basics.png' },
@@ -32,6 +41,13 @@ function SectionLabel({ children }: { children: React.ReactNode }) { return <p c
 
 function ProjectCard({ project }: { project: typeof portfolio.projects[number] }) {
   return <a className="project-card group" href={project.link} target="_blank" rel="noreferrer"><div className="project-topline"><span>01</span><span>Practical project</span></div><div className="project-visual"><img src={project.image} alt={`${project.title} preview`} /></div><div className="project-copy"><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div><span className="project-link">View case study <ArrowUpRight size={15} /></span></div></a>
+}
+
+function SkillsSection() {
+  const [filter, setFilter] = useState('All')
+  const filters = ['All', 'Industry Knowledge', 'Tools & Technology']
+  const visibleSkills = portfolio.skills.filter((skill) => filter === 'All' || skill.category === filter)
+  return <section id="skills" className="section-wrap skills-section"><div className="skills-mobile-header"><button aria-label="Back to About" onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}>←</button><h2>Skills</h2><div className="skills-actions"><button aria-label="Search skills">⌕</button><button aria-label="Add skill">+</button></div></div><div className="section-heading skills-desktop-heading"><SectionLabel>Skills &amp; tools</SectionLabel><h2>Growing a practical<br />technical toolkit.</h2><p>Essential skills across data engineering, analytics, and business systems.</p></div><div className="skills-tabs" role="tablist" aria-label="Skill categories">{filters.map((item) => <button key={item} role="tab" aria-selected={filter === item} className={filter === item ? 'active' : ''} onClick={() => setFilter(item)}>{item}</button>)}</div><div className="curated-skills-list">{visibleSkills.map((skill) => <div className="curated-skill" key={skill.name}><span className={`skill-mark ${skill.mark.toLowerCase()}`}>{skill.mark}</span><div><strong>{skill.name}</strong><small>{skill.source} · {skill.group}</small></div><button aria-label={`Edit ${skill.name}`}><Pencil size={15} /></button></div>)}</div></section>
 }
 
 function CertificateGallery() {
@@ -57,10 +73,10 @@ export default function Page() {
 
     <section id="about" className="hero section-wrap"><div className="hero-copy"><p className="eyebrow">MIS student <span className="availability"><i /> Open to internships &amp; junior opportunities</span></p><h1>{portfolio.role}</h1><p className="hero-bio">{portfolio.intro}</p><div className="hero-actions"><a className="button-primary" href="#projects">View My Projects <ArrowUpRight size={16} /></a><a className="text-link" href="/Mohamed-Eid-CV.pdf" download>Download CV <ArrowUpRight size={15} /></a><a className="text-link" href={portfolio.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a><a className="text-link" href={portfolio.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a></div></div><div className="hero-aside hero-photo"><img src="/images/mohamed-eid-hero.png" alt="Mohamed Eid in a suit surrounded by data technology references" /></div></section>
 
-    <section id="skills" className="section-wrap content-section"><div className="section-heading"><SectionLabel>About me</SectionLabel><h2>Building the foundation<br />behind useful data.</h2><p>I&apos;m an MIS student building a strong foundation in Data Analysis and moving toward Data Engineering through practical projects and continuous learning.</p></div></section>
+    <section className="section-wrap content-section"><div className="section-heading"><SectionLabel>About me</SectionLabel><h2>Building the foundation<br />behind useful data.</h2><p>I&apos;m an MIS student building a strong foundation in Data Analysis and moving toward Data Engineering through practical projects and continuous learning.</p></div></section><SkillsSection />
     <section id="projects" className="section-wrap content-section"><div className="section-heading"><SectionLabel>Selected work</SectionLabel><h2>Projects that make data useful.</h2><p>Practical work across analysis, databases, programming, and data tools.</p></div><div className="projects-grid">{portfolio.projects.map((project) => <ProjectCard key={project.title} project={project} />)}</div></section>
     <section id="experience" className="section-wrap approach-section"><div className="approach-intro"><SectionLabel>Data Engineering Workflow</SectionLabel><h2>From source<br /><em>to insight.</em></h2></div><div className="workflow-list"><div><span>01</span><h3>Data Sources</h3><p>Structured files, databases, and real-world datasets.</p></div><div><span>02</span><h3>ETL / Data Processing</h3><p>Clean, transform, and prepare data with Python and SQL.</p></div><div><span>03</span><h3>Data Warehouse</h3><p>Organize reliable data for repeatable analysis.</p></div><div><span>04</span><h3>Analytics → Dashboard</h3><p>Turn prepared data into clear business insights.</p></div></div></section>
-    <section className="section-wrap toolkit-section"><div><SectionLabel>Skills &amp; tools</SectionLabel><h2>Growing a practical<br />technical toolkit.</h2></div><div className="skills-grid">{portfolio.skills.map(([heading, ...items]) => <div key={heading}><h3>{heading}</h3>{items.map((item) => <p key={item}>{item}<Check size={14} /></p>)}</div>)}</div></section>
+    
     <section id="education" className="section-wrap credentials-section"><div><SectionLabel>Education</SectionLabel><h2>Learning the systems<br />behind the business.</h2></div><div className="education-copy"><h3>MIS Student</h3><p>University Management Information Systems program</p><span>Current student · Building toward data-focused opportunities</span></div></section>
     <section id="certifications" className="section-wrap credentials-section"><div><SectionLabel>Certifications</SectionLabel><h2>Learning in public<br />and staying curious.</h2></div><CertificateGallery /></section>
     <section className="section-wrap activity-section"><SectionLabel>Experience &amp; Activities</SectionLabel><h2>Opportunities I&apos;m<br />working toward.</h2><div className="activity-row"><div><strong>Hackathons &amp; technical events</strong><span>Upcoming</span></div><div><strong>Training programs &amp; competitions</strong><span>In Progress</span></div><div><strong>Relevant experience</strong><span>To be added</span></div></div></section>
