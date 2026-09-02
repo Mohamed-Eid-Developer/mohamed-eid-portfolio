@@ -46,7 +46,7 @@ const navItems = ['About', 'Skills', 'Projects', 'Experience', 'Education', 'Cer
 function SectionLabel({ children }: { children: React.ReactNode }) { return <p className="section-label"><span className="label-line" />{children}</p> }
 
 function ProjectCard({ project, index }: { project: typeof portfolio.projects[number]; index: number }) {
-  return <article className="project-card group"><div className="project-topline"><span>{String(index + 1).padStart(2, '0')}</span><span>Repository project</span></div><div className="project-visual"><img src={project.image} alt={`${project.title} preview`} /></div><div className="project-copy"><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="project-actions"><a className="project-action primary" href={project.link} target="_blank" rel="noreferrer">View Code <ArrowUpRight size={14} /></a></div></div></article>
+  return <article className={`project-card group ${index === 1 ? 'power-bi-project' : ''}`}><div className="project-topline"><span>{String(index + 1).padStart(2, '0')}</span><span>Repository project</span></div><div className="project-visual"><img src={project.image} alt={`${project.title} preview`} /></div><div className="project-copy"><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="project-actions"><a className="project-action primary" href={project.link} target="_blank" rel="noreferrer">View Code <ArrowUpRight size={14} /></a></div></div></article>
 }
 
 const workflowDetails = [
