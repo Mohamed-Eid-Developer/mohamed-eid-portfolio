@@ -19,7 +19,7 @@ const portfolio = {
   ],
   skills: [
     { name: 'Python (Programming Language)', category: 'Tools & Technology', group: 'Programming & Tools', source: 'Mind Luster', mark: 'PY', icon: 'https://api.iconify.design/logos:python.svg', proficiency: 90 },
-    { name: 'SQL Server', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'SQL', icon: 'https://api.iconify.design/simple-icons:microsoftsqlserver.svg?color=%23a6b4c7', proficiency: 88 },
+    { name: 'SQL Server', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'SQL', icon: 'https://api.iconify.design/simple-icons:microsoftsqlserver.svg?color=%23CC2927', proficiency: 88 },
     { name: 'DAX', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'DAX', icon: 'https://api.iconify.design/simple-icons:powerbi.svg?color=%23f2c811', proficiency: 74 },
     { name: 'Power BI', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'PBI', icon: 'https://api.iconify.design/simple-icons:powerbi.svg?color=%23f2c811', proficiency: 82 },
     { name: 'Microsoft Excel', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'X', icon: 'https://api.iconify.design/simple-icons:microsoftexcel.svg?color=%23217c4b', proficiency: 85 },
