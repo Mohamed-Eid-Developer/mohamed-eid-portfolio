@@ -128,3 +128,38 @@ body { background-color: transparent; }
 
 @media (max-width: 760px) { .aurora-a { width: 130vw; height: 72vh; left: 2%; top: -14%; }.aurora-b { left: -45%; }.aurora-c { left: 38%; }.site-backdrop-grid { background-size: 140px 140px, 140px 140px, 32px 32px, 32px 32px; }.net-node::after { width: 74px; }.bg-particle:nth-child(n+9) { display: none; }#projects .project-card { padding: 14px 14px 18px; border-radius: 14px; } }
 @media (prefers-reduced-motion: reduce) { .aurora-blob, .net-node, .bg-particle, #experience::before, #experience::after { animation: none !important; }.bg-particle { opacity: .3; }.stream-pulse { display: none; } }
+
+/* -------------------------------------------------------------------------- */
+/* Skills — compact technology showcase & knowledge grid                      */
+/* -------------------------------------------------------------------------- */
+
+.skills-group { width: min(100%, 86%); margin: 34px auto 0; }
+.skills-group + .skills-group { margin-top: 28px; }
+.skills-group-label { margin: 0 0 12px; padding-left: 4px; color: var(--muted-foreground); font: 600 10px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+html[lang="ar"] .skills-group-label { font-family: var(--font-arabic), var(--font-sans); letter-spacing: 0; font-size: 11px; text-transform: none; }
+
+.tech-showcase { list-style: none; margin: 0; padding: 30px 26px 26px; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 26px 14px; position: relative; overflow: hidden; border-radius: 22px; border: 1px solid rgba(122,170,255,.18); background: radial-gradient(46% 76% at 50% 0%, rgba(39,223,255,.09), transparent 72%), linear-gradient(158deg, rgba(13,26,55,.62) 0%, rgba(8,15,33,.46) 55%, rgba(10,21,44,.58) 100%); box-shadow: inset 0 1px 0 rgba(190,225,255,.09), 0 26px 60px -34px rgba(0,0,0,.85), 0 0 48px -26px rgba(23,107,255,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.tech-showcase::before { content: ''; position: absolute; left: 12%; right: 12%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(39,223,255,.6), transparent); opacity: .65; pointer-events: none; }
+.tech-item { flex: 0 0 calc((100% - 4 * 14px) / 5); min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.tech-icon { position: relative; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 17px; border: 1px solid rgba(122,170,255,.16); background: radial-gradient(circle at 50% 0%, rgba(39,223,255,.10), rgba(11,21,48,.55) 72%); box-shadow: inset 0 1px 0 rgba(190,225,255,.08); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease; }
+.tech-icon img { display: block; width: 32px; height: 32px; object-fit: contain; transition: transform .25s ease, filter .25s ease; }
+.tech-item:hover .tech-icon { transform: translateY(-2px) scale(1.05); border-color: rgba(39,223,255,.45); background: radial-gradient(circle at 50% 0%, rgba(39,223,255,.16), rgba(11,21,48,.6) 72%); box-shadow: 0 0 22px rgba(39,223,255,.22), 0 10px 24px -12px rgba(23,107,255,.55), inset 0 1px 0 rgba(190,225,255,.12); }
+.tech-item:hover .tech-icon img { transform: scale(1.06); filter: saturate(1.05) brightness(1.08); }
+.tech-name { color: var(--muted-foreground); font-size: 13px; line-height: 1.35; transition: color .2s ease; }
+.tech-item:hover .tech-name { color: var(--foreground); }
+
+.knowledge-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.knowledge-item { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 12px; border: 1px solid rgba(122,170,255,.11); border-radius: 14px; background: linear-gradient(160deg, rgba(11,21,48,.52), rgba(8,13,27,.3)); transition: border-color .25s ease, background .25s ease, box-shadow .25s ease; }
+.knowledge-item:hover { border-color: rgba(39,223,255,.28); background: linear-gradient(160deg, rgba(13,26,55,.64), rgba(8,15,33,.38)); box-shadow: 0 0 22px -12px rgba(39,223,255,.35); }
+.knowledge-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 10px; border: 1px solid rgba(122,170,255,.14); background: rgba(8,15,33,.5); }
+.knowledge-icon img { display: block; width: 20px; height: 20px; object-fit: contain; }
+.knowledge-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.knowledge-copy strong { font-size: 13px; font-weight: 500; line-height: 1.3; }
+.knowledge-copy small { color: var(--muted-foreground); font-size: 11px; line-height: 1.35; }
+.knowledge-item > button { display: grid; place-items: center; flex: none; margin-left: auto; padding: 4px; border: 0; background: none; color: var(--muted-foreground); cursor: pointer; opacity: .75; transition: color .2s ease, opacity .2s ease; }
+.knowledge-item > button:hover { color: var(--foreground); opacity: 1; }
+
+@media (max-width: 1024px) { .skills-group { width: 92%; }.tech-showcase { padding: 26px 20px 22px; gap: 24px 12px; }.tech-item { flex-basis: calc((100% - 3 * 12px) / 4); }.tech-icon { width: 54px; height: 54px; border-radius: 16px; } }
+@media (max-width: 760px) { .skills-group { width: 92%; margin-top: 26px; }.skills-group + .skills-group { margin-top: 22px; }.tech-showcase { padding: 22px 12px 18px; gap: 20px 8px; border-radius: 18px; }.tech-item { flex-basis: calc((100% - 2 * 8px) / 3); gap: 9px; }.tech-icon { width: 48px; height: 48px; border-radius: 14px; }.tech-icon img { width: 26px; height: 26px; }.tech-name { font-size: 12px; }.knowledge-grid { grid-template-columns: 1fr; gap: 10px; } }
+@media (max-width: 360px) { .tech-item { flex-basis: calc((100% - 8px) / 2); } }
+@media (prefers-reduced-motion: reduce) { .tech-item:hover .tech-icon, .tech-item:hover .tech-icon img { transform: none; } }
