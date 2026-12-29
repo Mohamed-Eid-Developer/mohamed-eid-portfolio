@@ -10,8 +10,11 @@ import {
   DataPipe,
   DataSourceCluster,
   DataWarehouse,
+  GlowSprite,
   PipelineBackdrop,
   ProcessingCore,
+  QualityCheckpoint,
+  TransformationNode,
   type StageBinding,
 } from './scene-parts'
 import type { StageId } from './stages'
@@ -27,9 +30,9 @@ export type PipelineSceneProps = {
 }
 
 const CAMERA_FOV = 34
-const FIT_HEIGHT = 7.4
-const FIT_WIDTH = 9.7
-const LOOK_TARGET = new THREE.Vector3(-0.1, 0.24, 0)
+const FIT_HEIGHT = 7.7
+const FIT_WIDTH = 10
+const LOOK_TARGET = new THREE.Vector3(-0.1, 0.26, 0)
 
 function CameraRig({ animate }: { animate: boolean }) {
   const { camera, size } = useThree()
@@ -47,7 +50,7 @@ function CameraRig({ animate }: { animate: boolean }) {
     sway.x += (pointerX - sway.x) * damping
     sway.y += (pointerY - sway.y) * damping
 
-    desired.set(sway.x * 0.85, 0.86 + sway.y * 0.5, distance - Math.abs(sway.x) * 0.3)
+    desired.set(sway.x * 0.85, 0.88 + sway.y * 0.5, distance - Math.abs(sway.x) * 0.3)
     if (animate) {
       camera.position.lerp(desired, 1 - Math.exp(-delta * 3.2))
     } else {
@@ -62,18 +65,32 @@ function CameraRig({ animate }: { animate: boolean }) {
 function SceneLights({ lowPower }: { lowPower: boolean }) {
   return (
     <>
-      <ambientLight intensity={0.42} color="#93b4ff" />
-      <directionalLight position={[5, 7, 8]} intensity={1.45} color="#dbeafe" />
-      <pointLight position={[-4.5, 3.5, 4.5]} intensity={lowPower ? 46 : 72} color="#3b82f6" distance={22} decay={2} />
-      <pointLight position={[4.8, 1.5, 4]} intensity={lowPower ? 38 : 58} color="#22d3ee" distance={22} decay={2} />
+      <ambientLight intensity={0.4} color="#93b4ff" />
+      <directionalLight position={[5, 7, 8]} intensity={1.35} color="#dbeafe" />
+      <directionalLight position={[-6, 3, -6]} intensity={0.9} color="#3b82f6" />
+      <pointLight position={[-4.5, 3.5, 4.5]} intensity={lowPower ? 44 : 68} color="#3b82f6" distance={22} decay={2} />
+      <pointLight position={[4.8, 1.5, 4]} intensity={lowPower ? 36 : 56} color="#22d3ee" distance={22} decay={2} />
       <pointLight position={[2.4, -1.6, 3.4]} intensity={lowPower ? 22 : 34} color="#2dd4bf" distance={14} decay={2} />
-      <Environment resolution={lowPower ? 32 : 64} frames={1} environmentIntensity={0.55}>
+      <Environment resolution={lowPower ? 32 : 64} frames={1} environmentIntensity={0.62}>
         <Lightformer form="rect" intensity={3} color="#3b82f6" position={[-6, 4, 5]} scale={[8, 10, 1]} />
-        <Lightformer form="rect" intensity={2} color="#22d3ee" position={[6, 2, 4]} scale={[6, 8, 1]} />
+        <Lightformer form="rect" intensity={2.2} color="#22d3ee" position={[6, 2, 4]} scale={[6, 8, 1]} />
         <Lightformer form="circle" intensity={1.6} color="#2dd4bf" position={[2, -5, 3]} scale={[5, 5, 1]} />
         <Lightformer form="rect" intensity={0.6} color="#93c5fd" position={[0, 6, -6]} scale={[12, 6, 1]} />
+        <Lightformer form="rect" intensity={5} color="#e0f2fe" position={[-3, 6, 3]} scale={[1.2, 8, 1]} />
+        <Lightformer form="rect" intensity={4} color="#bae6fd" position={[5.5, -1, 2]} scale={[1, 6, 1]} />
       </Environment>
     </>
+  )
+}
+
+/** Soft volumetric haze layers that sit behind the geometry. */
+function Atmosphere({ animate }: { animate: boolean }) {
+  return (
+    <group>
+      <GlowSprite position={[0.1, 0.3, -2.5]} scale={[7.4, 5.4]} color="#1d4ed8" opacity={0.16} pulse={0.3} animate={animate} />
+      <GlowSprite position={[-2.4, 1.7, -2.9]} scale={[5.6, 4.2]} color="#2563eb" opacity={0.11} pulse={1.4} animate={animate} />
+      <GlowSprite position={[2.7, -1.2, -2.3]} scale={[4.4, 3.3]} color="#0e7490" opacity={0.12} pulse={2.4} animate={animate} />
+    </group>
   )
 }
 
@@ -114,13 +131,15 @@ export default function PipelineScene({
         onReady?.()
       }}
     >
+      <fog attach="fog" args={['#071026', 15.5, 32]} />
       <CameraRig animate={animate} />
       <SceneLights lowPower={lowPower} />
+      <Atmosphere animate={animate} />
       <PipelineBackdrop animate={animate} />
 
       <group position={[0, 0.15, -0.6]}>
         <Sparkles
-          count={lowPower ? 24 : 54}
+          count={lowPower ? 26 : 58}
           scale={[9.5, 7.5, 5]}
           position={[0.1, 0.2, 0]}
           size={lowPower ? 2 : 2.6}
@@ -134,7 +153,9 @@ export default function PipelineScene({
       {PIPE_SPECS.map((spec) => (
         <DataPipe key={spec.id} spec={spec} binding={bind(spec.stage)} animate={animate} lowPower={lowPower} />
       ))}
-      <ProcessingCore binding={bind('processing')} animate={animate} lowPower={lowPower} />
+      <ProcessingCore binding={bind('processing')} animate={animate} />
+      <TransformationNode binding={bind('transformation')} animate={animate} />
+      <QualityCheckpoint binding={bind('quality')} animate={animate} />
       <DataWarehouse binding={bind('warehouse')} animate={animate} />
       <AnalyticsPanel binding={bind('analytics')} animate={animate} />
     </Canvas>

@@ -10,11 +10,14 @@ export type PipeSpec = {
   c2: Vec3
   to: Vec3
   color: string
-  particles: number
+  packets: number
+  sparks: number
   speed: number
 }
 
 export const CORE_POSITION: Vec3 = [-0.7, 0.15, 0]
+export const TRANSFORM_POSITION: Vec3 = [0.84, -0.38, 0.42]
+export const QUALITY_POSITION: Vec3 = [1.58, -0.62, 0.52]
 export const WAREHOUSE_POSITION: Vec3 = [2.4, -1.55, 0.35]
 export const PANEL_POSITION: Vec3 = [2.6, 2.05, 0.6]
 
@@ -33,8 +36,9 @@ export const PIPE_SPECS: PipeSpec[] = [
     c2: [-2.3, 1.5, 0],
     to: [-1.68, 0.82, -0.08],
     color: '#38bdf8',
-    particles: 6,
-    speed: 0.13,
+    packets: 3,
+    sparks: 6,
+    speed: 0.12,
   },
   {
     id: 'source-table',
@@ -44,8 +48,9 @@ export const PIPE_SPECS: PipeSpec[] = [
     c2: [-2.35, 0.2, 0.3],
     to: [-1.88, 0.15, 0.12],
     color: '#38bdf8',
-    particles: 6,
-    speed: 0.16,
+    packets: 3,
+    sparks: 6,
+    speed: 0.15,
   },
   {
     id: 'source-api',
@@ -55,19 +60,45 @@ export const PIPE_SPECS: PipeSpec[] = [
     c2: [-1.95, -1.2, 0.08],
     to: [-1.52, -0.62, 0.05],
     color: '#38bdf8',
-    particles: 6,
-    speed: 0.15,
+    packets: 3,
+    sparks: 6,
+    speed: 0.14,
   },
   {
-    id: 'load-warehouse',
-    stage: 'warehouse',
-    from: [0.32, -0.32, 0.1],
-    c1: [0.9, -0.18, 0.2],
-    c2: [1.45, -0.32, 0.32],
-    to: [2.05, -0.8, 0.35],
+    id: 'core-transform',
+    stage: 'transformation',
+    from: [0.42, -0.24, 0.14],
+    c1: [0.54, -0.27, 0.3],
+    c2: [0.6, -0.31, 0.36],
+    to: [0.66, -0.33, 0.4],
     color: '#22d3ee',
-    particles: 7,
-    speed: 0.14,
+    packets: 2,
+    sparks: 4,
+    speed: 0.28,
+  },
+  {
+    id: 'transform-quality',
+    stage: 'quality',
+    from: [1.03, -0.44, 0.44],
+    c1: [1.14, -0.5, 0.47],
+    c2: [1.24, -0.55, 0.5],
+    to: [1.35, -0.56, 0.51],
+    color: '#22d3ee',
+    packets: 2,
+    sparks: 4,
+    speed: 0.3,
+  },
+  {
+    id: 'quality-warehouse',
+    stage: 'warehouse',
+    from: [1.82, -0.7, 0.46],
+    c1: [1.98, -0.79, 0.43],
+    c2: [2.1, -0.84, 0.4],
+    to: [2.2, -0.79, 0.37],
+    color: '#2dd4bf',
+    packets: 2,
+    sparks: 4,
+    speed: 0.26,
   },
   {
     id: 'serve-analytics',
@@ -77,8 +108,9 @@ export const PIPE_SPECS: PipeSpec[] = [
     c2: [3.85, 0.6, 0.6],
     to: [3.3, 1.3, 0.7],
     color: '#2dd4bf',
-    particles: 7,
-    speed: 0.12,
+    packets: 4,
+    sparks: 7,
+    speed: 0.11,
   },
 ]
 

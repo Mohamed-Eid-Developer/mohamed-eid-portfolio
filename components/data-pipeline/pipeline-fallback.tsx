@@ -1,22 +1,24 @@
 import { Fragment } from 'react'
-import { ChartNoAxesColumn, Cpu, Database, Waypoints, Warehouse as WarehouseIcon } from 'lucide-react'
+import { ChartNoAxesColumn, Cpu, Database, ShieldCheck, Shuffle, Warehouse as WarehouseIcon, Waypoints } from 'lucide-react'
 import { PIPELINE_STAGES, type StageId } from './stages'
 
 const STAGE_ICONS: Record<StageId, typeof Database> = {
   sources: Database,
   ingestion: Waypoints,
   processing: Cpu,
+  transformation: Shuffle,
+  quality: ShieldCheck,
   warehouse: WarehouseIcon,
   analytics: ChartNoAxesColumn,
 }
 
 const COPY = {
   en: {
-    label: 'Static diagram of a data engineering pipeline: data sources feed ingestion, processing, a data warehouse, and analytics.',
+    label: 'Static diagram of a data engineering pipeline: data sources feed ingestion, transformation, data quality, a data warehouse, and analytics.',
     note: 'Static pipeline view — interactive 3D is currently unavailable.',
   },
   ar: {
-    label: 'مخطط ثابت لمسار هندسة البيانات: مصادر البيانات تغذي الاستيعاب ثم المعالجة ثم مستودع البيانات ثم التحليلات.',
+    label: 'مخطط ثابت لمسار هندسة البيانات: مصادر البيانات تغذي الاستيعاب ثم التحويل ثم جودة البيانات ثم مستودع البيانات ثم التحليلات.',
     note: 'عرض ثابت لمسار البيانات — العرض ثلاثي الأبعاد التفاعلي غير متاح حاليًا.',
   },
 } as const

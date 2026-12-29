@@ -4,7 +4,7 @@ import { Component, type ReactNode, useCallback, useEffect, useMemo, useRef, use
 import dynamic from 'next/dynamic'
 import { ArrowRight } from 'lucide-react'
 import { PipelineFallback } from './pipeline-fallback'
-import { PIPELINE_STAGES, type StageId } from './stages'
+import { ALL_STAGES, PIPELINE_STAGES, type StageId } from './stages'
 
 const PipelineScene = dynamic(() => import('./pipeline-scene'), {
   ssr: false,
@@ -17,7 +17,7 @@ const COPY = {
   en: {
     region: 'Interactive 3D data engineering pipeline',
     description:
-      'Interactive 3D illustration of a data engineering pipeline: data sources feed ingestion, a processing engine cleans and transforms the data, a warehouse stores it, and analytics turns it into insight.',
+      'Interactive 3D illustration of a data engineering pipeline: data sources feed ingestion, a processing core routes records through transformation and data quality checks, a warehouse stores the trusted data, and analytics turns it into insight.',
     legend: 'Data pipeline stages',
     hint: 'Follow data from source to insight — hover the pipeline or choose a stage.',
     stages: 'Data pipeline stages',
@@ -25,7 +25,7 @@ const COPY = {
   ar: {
     region: 'مسار هندسة بيانات ثلاثي الأبعاد تفاعلي',
     description:
-      'تمثيل ثلاثي الأبعاد تفاعلي لمسار هندسة البيانات: مصادر البيانات تغذي الاستيعاب، ومحرك المعالجة ينظف البيانات ويحولها، ثم يخزنها مستودع البيانات، وأخيرًا تحولها التحليلات إلى رؤى.',
+      'تمثيل ثلاثي الأبعاد تفاعلي لمسار هندسة البيانات: مصادر البيانات تغذي الاستيعاب، ونواة المعالجة تمرر السجلات عبر التحويل وفحوص جودة البيانات، ثم يخزنها مستودع البيانات، وأخيرًا تحولها التحليلات إلى رؤى.',
     legend: 'مراحل مسار البيانات',
     hint: 'تابع البيانات من المصدر إلى الرؤية — مرّر على المسار أو اختر مرحلة.',
     stages: 'مراحل مسار البيانات',
@@ -110,7 +110,7 @@ export function DataPipelineVisual({ language }: { language: Language }) {
 
   const copy = COPY[language]
   const active = hovered ?? pinned
-  const activeStage = useMemo(() => PIPELINE_STAGES.find((stage) => stage.id === active) ?? null, [active])
+  const activeStage = useMemo(() => ALL_STAGES.find((stage) => stage.id === active) ?? null, [active])
 
   const fallback = <PipelineFallback language={language} />
 

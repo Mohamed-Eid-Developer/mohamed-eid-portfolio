@@ -1,4 +1,4 @@
-export type StageId = 'sources' | 'ingestion' | 'processing' | 'warehouse' | 'analytics'
+export type StageId = 'sources' | 'ingestion' | 'processing' | 'transformation' | 'quality' | 'warehouse' | 'analytics'
 
 export type PipelineStage = {
   id: StageId
@@ -8,6 +8,7 @@ export type PipelineStage = {
   summaryAr: string
 }
 
+/** Legend order follows the visible workflow from raw sources to insight. */
 export const PIPELINE_STAGES: PipelineStage[] = [
   {
     id: 'sources',
@@ -24,11 +25,18 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     summaryAr: 'خطوط بيانات مضيئة تجمع الأحداث الخام وتدفعها نحو المحرك.',
   },
   {
-    id: 'processing',
-    en: 'Processing',
-    ar: 'المعالجة',
-    summaryEn: 'The compute core cleans, validates, and transforms every record.',
-    summaryAr: 'نواة المعالجة تنظف السجلات وتتحقق منها وتحوّلها.',
+    id: 'transformation',
+    en: 'Transformation',
+    ar: 'التحويل',
+    summaryEn: 'The conversion node reshapes and normalizes records into a clean, structured format.',
+    summaryAr: 'عقدة التحويل تعيد هيكلة السجلات وتوحيدها إلى تنسيق منظم ونظيف.',
+  },
+  {
+    id: 'quality',
+    en: 'Data quality',
+    ar: 'جودة البيانات',
+    summaryEn: 'Validation rules check completeness, accuracy, and consistency before loading.',
+    summaryAr: 'قواعد التحقق تفحص الاكتمال والدقة والاتساق قبل التحميل.',
   },
   {
     id: 'warehouse',
@@ -45,6 +53,17 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     summaryAr: 'البيانات المهيأة تتحول إلى لوحات معلومات ومؤشرات وقرارات.',
   },
 ]
+
+/** The compute core is hoverable in 3D but sits between ingestion and transformation, so it has no legend chip. */
+export const CORE_STAGE: PipelineStage = {
+  id: 'processing',
+  en: 'Processing',
+  ar: 'المعالجة',
+  summaryEn: 'The glowing compute core anchors the pipeline and routes each record to the next stage.',
+  summaryAr: 'نواة المعالجة المضيئة ترتكز عليها المنظومة وتوجّه كل سجل إلى المرحلة التالية.',
+}
+
+export const ALL_STAGES: PipelineStage[] = [...PIPELINE_STAGES, CORE_STAGE]
 
 export const PIPELINE_COLORS = {
   electric: '#3b82f6',
