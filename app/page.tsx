@@ -23,7 +23,7 @@ const portfolio = {
     { name: 'SQL Server', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'SQL', icon: '/skill-icons/sql-server.svg', proficiency: 88 },
     { name: 'DAX', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'DAX', icon: '/skill-icons/dax.svg', proficiency: 74 },
     { name: 'Power BI', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'PBI', icon: '/skill-icons/power-bi.svg', proficiency: 82 },
-    { name: 'Microsoft Excel', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'X', icon: '/skill-icons/excel.svg', proficiency: 85 },
+    { name: 'Apache Hadoop', category: 'Tools & Technology', group: 'Data Engineering', source: 'Apache Software Foundation', mark: 'HD', icon: '/skill-icons/apache-hadoop.svg', proficiency: 62 },
     { name: 'Tableau', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'T', icon: '/skill-icons/tableau.svg', proficiency: 70 },
     { name: 'Microsoft Azure', category: 'Tools & Technology', group: 'Data Engineering', source: 'Microsoft', mark: 'AZ', icon: '/skill-icons/azure.svg', proficiency: 65 },
     { name: 'Data Modeling', category: 'Industry Knowledge', group: 'Data Engineering', source: 'ITI', mark: 'DB', icon: '/skill-icons/data-modeling.svg', proficiency: 68 },
