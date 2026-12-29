@@ -69,12 +69,93 @@ const workflowDetails = [
   { title: 'Analytics → Dashboard', summary: 'Turn prepared data into clear decisions and business insight.', tools: ['Power BI', 'DAX measures', 'Interactive dashboards'], example: 'A stakeholder can filter revenue by region, category, or time period and quickly see the performance trend.', code: "Total Revenue = SUM(FactSales[Revenue])\nYoY Growth = DIVIDE([Total Revenue] - [Prior Year], [Prior Year])" },
 ]
 
+const SKILL_FILTERS = ['All', 'Industry Knowledge', 'Tools & Technology'] as const
+type SkillFilter = (typeof SKILL_FILTERS)[number]
+
+const TECHNOLOGY_LABELS: Record<string, string> = {
+  'Python (Programming Language)': 'Python',
+}
+
+function skillLevel(proficiency: number, language: 'en' | 'ar') {
+  if (proficiency >= 80) return language === 'ar' ? 'متوسط' : 'Intermediate'
+  if (proficiency >= 65) return language === 'ar' ? 'مألوف' : 'Familiar'
+  return language === 'ar' ? 'قيد التعلم' : 'Currently Learning'
+}
+
 function SkillsSection({ language }: { language: 'en' | 'ar' }) {
   const copy = language === 'ar' ? translations.arExtras : translations.enExtras
-  const [filter, setFilter] = useState('All')
-  const filters = copy.skillFilters
-  const visibleSkills = portfolio.skills.filter((skill) => filter === 'All' || skill.category === filter)
-  return <section id="skills" className="section-wrap skills-section"><div className="skills-mobile-header"><button aria-label="Back to About" onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}>←</button><h2>Skills</h2><div className="skills-actions"><button aria-label="Search skills">⌕</button><button aria-label="Add skill">+</button></div></div><div className="section-heading skills-desktop-heading"><SectionLabel>{language === 'ar' ? 'المهارات والأدوات' : 'Skills & tools'}</SectionLabel><h2>{copy.skillsTitle}</h2><p>{copy.skillsText}</p></div><div className="skills-tabs" role="tablist" aria-label="Skill categories">{filters.map((item) => <button key={item} role="tab" aria-selected={filter === item} className={filter === item ? 'active' : ''} onClick={() => setFilter(item)}>{item}</button>)}</div><div className="curated-skills-list">{visibleSkills.map((skill) => <div className="curated-skill" key={skill.name}><span className={`skill-mark ${skill.mark.toLowerCase()} ${skill.icon?.includes('simple-icons') ? 'simple-logo' : ''}`}><img src={skill.icon} alt={`${skill.name} logo`} loading="lazy" /></span><div className="skill-info"><div className="skill-heading"><strong>{skill.name}</strong><span>{skill.proficiency >= 80 ? (language === 'ar' ? 'متوسط' : 'Intermediate') : skill.proficiency >= 65 ? (language === 'ar' ? 'مألوف' : 'Familiar') : (language === 'ar' ? 'قيد التعلم' : 'Currently Learning')}</span></div><small>{skill.source} · {skill.group}</small></div><button aria-label={`Edit ${skill.name}`}><Pencil size={15} /></button></div>)}</div></section>
+  const [filter, setFilter] = useState<SkillFilter>('All')
+  const filterLabels = copy.skillFilters ?? SKILL_FILTERS
+  const tools = portfolio.skills.filter((skill) => skill.category === 'Tools & Technology')
+  const knowledge = portfolio.skills.filter((skill) => skill.category === 'Industry Knowledge')
+  const showTools = filter !== 'Industry Knowledge'
+  const showKnowledge = filter !== 'Tools & Technology'
+  const showGroupLabels = showTools && showKnowledge
+  const toolsLabel = filterLabels[2]
+  const knowledgeLabel = filterLabels[1]
+
+  return (
+    <section id="skills" className="section-wrap skills-section">
+      <div className="skills-mobile-header">
+        <button aria-label="Back to About" onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}>←</button>
+        <h2>Skills</h2>
+        <div className="skills-actions">
+          <button aria-label="Search skills">⌕</button>
+          <button aria-label="Add skill">+</button>
+        </div>
+      </div>
+      <div className="section-heading skills-desktop-heading">
+        <SectionLabel>{language === 'ar' ? 'المهارات والأدوات' : 'Skills & tools'}</SectionLabel>
+        <h2>{copy.skillsTitle}</h2>
+        <p>{copy.skillsText}</p>
+      </div>
+      <div className="skills-tabs" role="tablist" aria-label="Skill categories">
+        {SKILL_FILTERS.map((item, index) => (
+          <button key={item} role="tab" aria-selected={filter === item} className={filter === item ? 'active' : ''} onClick={() => setFilter(item)}>
+            {filterLabels[index]}
+          </button>
+        ))}
+      </div>
+
+      {showTools && (
+        <div className="skills-group" role="tabpanel" aria-label={toolsLabel}>
+          {showGroupLabels && <p className="skills-group-label">{toolsLabel}</p>}
+          <ul className="tech-showcase">
+            {tools.map((skill) => (
+              <li className="tech-item" key={skill.name} title={`${skillLevel(skill.proficiency, language)} · ${skill.source}`}>
+                <span className="tech-icon">
+                  <img src={skill.icon} alt="" loading="lazy" />
+                </span>
+                <span className="tech-name">{TECHNOLOGY_LABELS[skill.name] ?? skill.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {showKnowledge && (
+        <div className="skills-group" role="tabpanel" aria-label={knowledgeLabel}>
+          {showGroupLabels && <p className="skills-group-label">{knowledgeLabel}</p>}
+          <ul className="knowledge-grid">
+            {knowledge.map((skill) => (
+              <li className="knowledge-item" key={skill.name}>
+                <span className="knowledge-icon">
+                  <img src={skill.icon} alt="" loading="lazy" />
+                </span>
+                <span className="knowledge-copy">
+                  <strong>{skill.name}</strong>
+                  <small>{skillLevel(skill.proficiency, language)} · {skill.source} · {skill.group}</small>
+                </span>
+                <button aria-label={`Edit ${skill.name}`}>
+                  <Pencil size={14} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )
 }
 
 function WorkflowSection({ language }: { language: 'en' | 'ar' }) {
