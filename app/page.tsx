@@ -21,7 +21,7 @@ const portfolio = {
   skills: [
     { name: 'Python (Programming Language)', category: 'Tools & Technology', group: 'Programming & Tools', source: 'Mind Luster', mark: 'PY', icon: '/skill-icons/python.svg', proficiency: 90 },
     { name: 'SQL Server', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'SQL', icon: '/skill-icons/sql-server.svg', proficiency: 88 },
-    { name: 'DAX', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'DAX', icon: '/skill-icons/dax.svg', proficiency: 74 },
+    { name: 'Docker', category: 'Tools & Technology', group: 'Data Engineering', source: 'Docker', mark: 'DK', icon: '/skill-icons/docker.svg', proficiency: 62 },
     { name: 'Power BI', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'PBI', icon: '/skill-icons/power-bi.svg', proficiency: 82 },
     { name: 'Apache Hadoop', category: 'Tools & Technology', group: 'Data Engineering', source: 'Apache Software Foundation', mark: 'HD', icon: '/skill-icons/apache-hadoop.svg', proficiency: 62 },
     { name: 'Tableau', category: 'Tools & Technology', group: 'Programming & Tools', source: 'ITI', mark: 'T', icon: '/skill-icons/tableau.svg', proficiency: 70 },
