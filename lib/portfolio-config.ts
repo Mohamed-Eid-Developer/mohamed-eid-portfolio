@@ -233,7 +233,7 @@ export const UI_COPY = {
     featuredTitle: 'Selected projects.',
     featuredText: 'Practical work across data analysis, business intelligence, and programming.',
     viewAllSkills: 'Explore all skills',
-    viewAllProjects: 'View all projects',
+    viewAllProjects: 'View All Projects',
     moreAbout: 'More about me',
     aboutLede: 'A closer look at my background, focus areas, and what I am building toward.',
     atAGlance: 'At a glance',

@@ -49,24 +49,23 @@ export function HomeView() {
         </div>
       </section>
 
-      <section className="section-wrap home-section home-intro">
-        <SectionLabel>{ui.homeIntroLabel}</SectionLabel>
-        <div className="home-intro-row">
-          <h2>{ui.homeIntroTitle}</h2>
+      <section className="section-wrap home-section home-featured">
+        <div className="section-heading">
           <div>
-            <p>{copy.aboutText}</p>
-            <div className="home-links">
-              <Link className="text-link" href="/about">
-                {ui.moreAbout} <ArrowUpRight size={15} />
-              </Link>
-              <Link className="text-link" href="/experience">
-                {copy.activitiesLabel} <ArrowUpRight size={15} />
-              </Link>
-              <Link className="text-link" href="/contact">
-                {ui.getInTouch} <ArrowUpRight size={15} />
-              </Link>
-            </div>
+            <SectionLabel>{ui.featuredLabel}</SectionLabel>
+            <h2>{ui.featuredTitle}</h2>
           </div>
+          <p>{ui.featuredText}</p>
+        </div>
+        <div className="gallery-grid">
+          {FEATURED_PROJECTS.map((project) => (
+            <ProjectCard key={project.slug} project={project} language={language} onOpen={setActiveProject} />
+          ))}
+        </div>
+        <div className="home-cta-row">
+          <Link className="button-primary" href="/projects">
+            {ui.viewAllProjects} <ArrowUpRight size={16} />
+          </Link>
         </div>
       </section>
 
@@ -86,23 +85,24 @@ export function HomeView() {
         </div>
       </section>
 
-      <section className="section-wrap home-section home-featured">
-        <div className="section-heading">
+      <section className="section-wrap home-section home-intro">
+        <SectionLabel>{ui.homeIntroLabel}</SectionLabel>
+        <div className="home-intro-row">
+          <h2>{ui.homeIntroTitle}</h2>
           <div>
-            <SectionLabel>{ui.featuredLabel}</SectionLabel>
-            <h2>{ui.featuredTitle}</h2>
+            <p>{copy.aboutText}</p>
+            <div className="home-links">
+              <Link className="text-link" href="/about">
+                {ui.moreAbout} <ArrowUpRight size={15} />
+              </Link>
+              <Link className="text-link" href="/experience">
+                {copy.activitiesLabel} <ArrowUpRight size={15} />
+              </Link>
+              <Link className="text-link" href="/contact">
+                {ui.getInTouch} <ArrowUpRight size={15} />
+              </Link>
+            </div>
           </div>
-          <p>{ui.featuredText}</p>
-        </div>
-        <div className="gallery-grid">
-          {FEATURED_PROJECTS.map((project) => (
-            <ProjectCard key={project.slug} project={project} language={language} onOpen={setActiveProject} />
-          ))}
-        </div>
-        <div className="home-cta-row">
-          <Link className="button-primary" href="/projects">
-            {ui.viewAllProjects} <ArrowUpRight size={16} />
-          </Link>
         </div>
       </section>
 
