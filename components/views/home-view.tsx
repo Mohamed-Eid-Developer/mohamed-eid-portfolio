@@ -70,22 +70,6 @@ export function HomeView() {
         </div>
       </section>
 
-      <section className="section-wrap home-section">
-        <div className="section-heading">
-          <div>
-            <SectionLabel>{ui.toolkitLabel}</SectionLabel>
-            <h2>{ui.toolkitTitle}</h2>
-          </div>
-          <p>{ui.toolkitText}</p>
-        </div>
-        <TechShowcase language={language} />
-        <div className="home-cta-row">
-          <Link className="text-link" href="/skills">
-            {ui.viewAllSkills} <ArrowUpRight size={15} />
-          </Link>
-        </div>
-      </section>
-
       <section className="section-wrap home-section home-featured">
         <div className="section-heading">
           <div>
@@ -102,6 +86,22 @@ export function HomeView() {
         <div className="home-cta-row">
           <Link className="button-primary" href="/projects">
             {ui.viewAllProjects} <ArrowUpRight size={16} />
+          </Link>
+        </div>
+      </section>
+
+      <section className="section-wrap home-section">
+        <div className="section-heading">
+          <div>
+            <SectionLabel>{ui.toolkitLabel}</SectionLabel>
+            <h2>{ui.toolkitTitle}</h2>
+          </div>
+          <p>{ui.toolkitText}</p>
+        </div>
+        <TechShowcase language={language} />
+        <div className="home-cta-row">
+          <Link className="text-link" href="/skills">
+            {ui.viewAllSkills} <ArrowUpRight size={15} />
           </Link>
         </div>
       </section>
