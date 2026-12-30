@@ -1,18 +1,21 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { DataPipelineVisual } from '@/components/data-pipeline/data-pipeline-visual'
 import { ProjectCard } from '@/components/project-card'
+import { ProjectDetailsModal } from '@/components/project-details-modal'
 import { SectionLabel } from '@/components/section-label'
 import { TechShowcase } from '@/components/tech-showcase'
 import { useLanguage } from '@/components/language-provider'
-import { FEATURED_PROJECTS, getUiCopy } from '@/lib/portfolio-config'
+import { FEATURED_PROJECTS, getUiCopy, type ProjectEntry } from '@/lib/portfolio-config'
 import { portfolio } from '@/lib/portfolio-data'
 
 export function HomeView() {
   const { language, copy } = useLanguage()
   const ui = getUiCopy(language)
+  const [activeProject, setActiveProject] = useState<ProjectEntry | null>(null)
 
   return (
     <div className="home">
@@ -93,7 +96,7 @@ export function HomeView() {
         </div>
         <div className="gallery-grid">
           {FEATURED_PROJECTS.map((project) => (
-            <ProjectCard key={project.slug} project={project} language={language} />
+            <ProjectCard key={project.slug} project={project} language={language} onOpen={setActiveProject} />
           ))}
         </div>
         <div className="home-cta-row">
@@ -102,6 +105,8 @@ export function HomeView() {
           </Link>
         </div>
       </section>
+
+      <ProjectDetailsModal project={activeProject} onClose={() => setActiveProject(null)} />
     </div>
   )
 }

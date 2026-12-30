@@ -1,12 +1,15 @@
-import { portfolio, type Language } from '@/lib/portfolio-data'
-import { skillDisplayName, skillLevel } from '@/lib/portfolio-config'
+import { portfolio, type Language, type Skill } from '@/lib/portfolio-data'
+import { FEATURED_TOOLKIT_NAMES, skillDisplayName, skillLevel } from '@/lib/portfolio-config'
 
 export function TechShowcase({ language }: { language: Language }) {
-  const tools = portfolio.skills.filter((skill) => skill.category === 'Tools & Technology')
+  const tools = FEATURED_TOOLKIT_NAMES.map((name) => portfolio.skills.find((skill) => skill.name === name)).filter(
+    (skill): skill is Skill => Boolean(skill),
+  )
+
   return (
     <ul className="tech-showcase">
       {tools.map((skill) => (
-        <li className="tech-item" key={skill.name} title={`${skillLevel(skill.proficiency, language)} · ${skill.source}`}>
+        <li className="tech-item" key={skill.name} title={`${skillLevel(skill, language)} · ${skill.source}`}>
           <span className="tech-icon">
             <img src={skill.icon} alt="" loading="lazy" />
           </span>

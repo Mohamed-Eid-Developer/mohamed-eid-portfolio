@@ -448,3 +448,63 @@ html[lang="ar"] .page-head h1, html[lang="ar"] .project-head h1, html[lang="ar"]
   .page-transition { animation: none; }
   .gallery-card:hover, .skill-card:hover, .experience-card:hover { transform: none; }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Project gallery interactions & project details modal                       */
+/* -------------------------------------------------------------------------- */
+
+.gallery-card { cursor: pointer; }
+.gallery-card h3 { margin: 0 0 10px; }
+.gallery-card-title { display: inline; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; cursor: pointer; transition: color .2s ease; }
+.gallery-card-title:hover { color: var(--primary); }
+.gallery-card-media { width: 100%; padding: 0; border: 0; font: inherit; cursor: pointer; }
+.gallery-card-actions .project-action.primary { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border: 1px solid rgba(57, 139, 255, .52); border-radius: 999px; background: rgba(57, 139, 255, .15); color: var(--foreground); font-size: 12.5px; font-weight: 500; letter-spacing: 0; text-transform: none; cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+.gallery-card-actions .project-action.primary:hover { background: rgba(57, 139, 255, .28); border-color: rgba(57, 139, 255, .82); color: #fff; }
+.gallery-card-actions .project-action:not(.primary) { align-self: center; }
+
+.skill-level[data-level="advanced"] { border-color: rgba(54, 217, 232, .48); background: rgba(54, 217, 232, .12); color: #c9f7fb; }
+.skill-level[data-level="beginner"] { border-color: rgba(163, 177, 198, .36); background: rgba(163, 177, 198, .1); color: #dbe4f0; }
+
+.project-modal-layer { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: hidden; background: rgba(4, 8, 18, .84); animation: project-layer-in .2s ease-out both; }
+.project-modal-layer.is-closing { animation: project-layer-out .18s ease-in both; }
+.project-dialog { position: relative; width: min(100%, 920px); max-height: min(88vh, 900px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--border); border-radius: 22px; background: linear-gradient(165deg, #101d38 0%, #0a1328 55%, #0a1225 100%); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 60px -30px rgba(57, 139, 255, .45); animation: project-dialog-in .24s cubic-bezier(.2, .7, .3, 1) both; }
+.project-modal-layer.is-closing .project-dialog { animation: project-dialog-out .18s ease-in both; }
+.project-dialog:focus { outline: none; }
+.project-dialog-close { position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(163, 177, 198, .25); border-radius: 50%; background: rgba(8, 13, 28, .8); color: var(--foreground); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.project-dialog-close:hover { background: rgba(57, 139, 255, .24); border-color: rgba(57, 139, 255, .55); }
+html[dir="rtl"] .project-dialog-close { right: auto; left: 14px; }
+.project-dialog-media { margin: 0; overflow: hidden; border-bottom: 1px solid var(--border); background: #0c1526; }
+.project-dialog-media img { display: block; width: 100%; max-height: 320px; object-fit: cover; object-position: top center; }
+.project-dialog-media.is-contained { padding: 18px; }
+.project-dialog-media.is-contained img { max-height: 300px; object-fit: contain; }
+.project-dialog-body { padding: 26px 30px 30px; }
+.project-dialog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px; }
+.project-dialog-category { display: inline-flex; padding: 5px 11px; border: 1px solid rgba(54, 217, 232, .38); border-radius: 999px; background: rgba(54, 217, 232, .1); color: #c9f7fb; font-size: 11px; font-weight: 500; line-height: 1.4; }
+.project-dialog-meta .eyebrow { margin: 0; font-size: 10px; }
+.project-dialog h2 { margin: 0 0 12px; padding-right: 44px; font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.12; letter-spacing: -.04em; font-weight: 500; text-wrap: balance; }
+html[lang="ar"] .project-dialog h2 { padding-right: 0; padding-left: 44px; letter-spacing: 0; line-height: 1.3; }
+.project-dialog-lead { margin: 0; max-width: 720px; color: var(--muted-foreground); font-size: 14px; line-height: 1.75; }
+.project-dialog .detail-grid { margin-top: 22px; }
+.project-dialog .detail-card { padding: 16px 18px; background: rgba(8, 14, 30, .5); }
+.project-dialog .detail-card p { font-size: 13.5px; }
+.project-dialog .detail-card .tag-list { margin: 0; }
+.project-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+@keyframes project-layer-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes project-layer-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes project-dialog-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes project-dialog-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
+
+@media (max-width: 640px) {
+  .project-modal-layer { align-items: stretch; padding: 0; }
+  .project-dialog { width: 100%; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; border-left: 0; border-right: 0; border-radius: 0; }
+  .project-dialog-media img { max-height: 220px; }
+  .project-dialog-media.is-contained { padding: 12px; }
+  .project-dialog-body { padding: 20px 18px 26px; }
+  .project-dialog h2 { padding-right: 36px; }
+  html[lang="ar"] .project-dialog h2 { padding-right: 0; padding-left: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-modal-layer, .project-modal-layer.is-closing, .project-dialog, .project-modal-layer.is-closing .project-dialog { animation: none; }
+  .gallery-card:hover { transform: none; }
+}

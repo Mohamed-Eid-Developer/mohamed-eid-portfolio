@@ -147,11 +147,15 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 ]
 
 const SKILL_CATEGORY_BY_NAME: Record<string, SkillCategoryId> = {
-  'Python (Programming Language)': 'programming',
+  Python: 'programming',
+  Java: 'programming',
+  'C++': 'programming',
   'SQL Server': 'databases',
+  PostgreSQL: 'databases',
   'Power BI': 'analysis',
-  'Tableau': 'analysis',
-  'Statistics': 'analysis',
+  Tableau: 'analysis',
+  Statistics: 'analysis',
+  'Microsoft Excel': 'analysis',
   'Business Intelligence (BI)': 'analysis',
   'Apache Hadoop': 'engineering',
   'Microsoft Azure': 'engineering',
@@ -166,18 +170,52 @@ export function getSkillsByCategory(category: SkillCategoryId): Skill[] {
   return portfolio.skills.filter((skill) => SKILL_CATEGORY_BY_NAME[skill.name] === category)
 }
 
-export const TECHNOLOGY_LABELS: Record<string, string> = {
-  'Python (Programming Language)': 'Python',
-}
+/** Curated selection shown in the compact Home toolkit showcase. */
+export const FEATURED_TOOLKIT_NAMES = [
+  'Python',
+  'SQL Server',
+  'Docker',
+  'Power BI',
+  'Apache Hadoop',
+  'Tableau',
+  'Microsoft Azure',
+]
+
+export const TECHNOLOGY_LABELS: Record<string, string> = {}
 
 export function skillDisplayName(name: string) {
   return TECHNOLOGY_LABELS[name] ?? name
 }
 
-export function skillLevel(proficiency: number, language: Language) {
-  if (proficiency >= 80) return language === 'ar' ? 'متوسط' : 'Intermediate'
-  if (proficiency >= 65) return language === 'ar' ? 'مألوف' : 'Familiar'
-  return language === 'ar' ? 'قيد التعلم' : 'Currently Learning'
+export type SkillLevelKey = 'advanced' | 'intermediate' | 'beginner' | 'familiar' | 'learning'
+
+const SKILL_LEVEL_LABELS: Record<SkillLevelKey, { en: string; ar: string }> = {
+  advanced: { en: 'Advanced', ar: 'متقدم' },
+  intermediate: { en: 'Intermediate', ar: 'متوسط' },
+  beginner: { en: 'Beginner', ar: 'مبتدئ' },
+  familiar: { en: 'Familiar', ar: 'مألوف' },
+  learning: { en: 'Currently Learning', ar: 'قيد التعلم' },
+}
+
+const SKILL_LEVEL_OVERRIDES: Record<string, SkillLevelKey> = {
+  Python: 'advanced',
+  Java: 'intermediate',
+  'C++': 'intermediate',
+  'SQL Server': 'intermediate',
+  PostgreSQL: 'beginner',
+  'Microsoft Excel': 'intermediate',
+}
+
+export function skillLevelKey(skill: Pick<Skill, 'name' | 'proficiency'>): SkillLevelKey {
+  const override = SKILL_LEVEL_OVERRIDES[skill.name]
+  if (override) return override
+  if (skill.proficiency >= 80) return 'intermediate'
+  if (skill.proficiency >= 65) return 'familiar'
+  return 'learning'
+}
+
+export function skillLevel(skill: Pick<Skill, 'name' | 'proficiency'>, language: Language) {
+  return SKILL_LEVEL_LABELS[skillLevelKey(skill)][language]
 }
 
 /* -------------------------------------------------------------------------- */
@@ -215,6 +253,9 @@ export const UI_COPY = {
     filterLabel: 'Filter projects by category',
     allProjects: 'All projects',
     viewDetails: 'View details',
+    categoryLabel: 'Category',
+    closeDialog: 'Close project details',
+    codeOnGithub: 'View Code on GitHub',
     repositoryProject: 'Repository project',
     projectOverview: 'Project overview',
     projectDetails: 'Project details',
@@ -275,6 +316,9 @@ export const UI_COPY = {
     filterLabel: 'تصفية المشاريع حسب الفئة',
     allProjects: 'جميع المشاريع',
     viewDetails: 'عرض التفاصيل',
+    categoryLabel: 'الفئة',
+    closeDialog: 'إغلاق تفاصيل المشروع',
+    codeOnGithub: 'عرض الكود على GitHub',
     repositoryProject: 'مشروع على GitHub',
     projectOverview: 'نظرة عامة على المشروع',
     projectDetails: 'تفاصيل المشروع',

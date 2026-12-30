@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { PageHead } from '@/components/page-head'
 import { useLanguage } from '@/components/language-provider'
-import { getSkillsByCategory, getUiCopy, SKILL_CATEGORIES, skillLevel } from '@/lib/portfolio-config'
+import { getSkillsByCategory, getUiCopy, SKILL_CATEGORIES, skillLevel, skillLevelKey } from '@/lib/portfolio-config'
 
 export function SkillsView() {
   const { language, copy } = useLanguage()
@@ -48,7 +48,9 @@ export function SkillsView() {
                       <div className="skill-card-copy">
                         <strong className="skill-card-name">{skill.name}</strong>
                         <div className="skill-card-meta">
-                          <span className="skill-level">{skillLevel(skill.proficiency, language)}</span>
+                          <span className="skill-level" data-level={skillLevelKey(skill)}>
+                            {skillLevel(skill, language)}
+                          </span>
                           <small>
                             {skill.source} · {skill.group}
                           </small>

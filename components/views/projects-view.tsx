@@ -3,8 +3,9 @@
 import { useMemo, useState } from 'react'
 import { PageHead } from '@/components/page-head'
 import { ProjectCard } from '@/components/project-card'
+import { ProjectDetailsModal } from '@/components/project-details-modal'
 import { useLanguage } from '@/components/language-provider'
-import { getUiCopy, PROJECT_CATEGORIES, PROJECTS, type ProjectCategoryId } from '@/lib/portfolio-config'
+import { getUiCopy, PROJECT_CATEGORIES, PROJECTS, type ProjectCategoryId, type ProjectEntry } from '@/lib/portfolio-config'
 
 type FilterValue = 'all' | ProjectCategoryId
 
@@ -12,6 +13,7 @@ export function ProjectsView() {
   const { language, copy } = useLanguage()
   const ui = getUiCopy(language)
   const [filter, setFilter] = useState<FilterValue>('all')
+  const [activeProject, setActiveProject] = useState<ProjectEntry | null>(null)
   const visible = useMemo(
     () => (filter === 'all' ? PROJECTS : PROJECTS.filter((project) => project.category === filter)),
     [filter],
@@ -47,10 +49,12 @@ export function ProjectsView() {
 
         <div className="gallery-grid">
           {visible.map((project) => (
-            <ProjectCard key={project.slug} project={project} language={language} />
+            <ProjectCard key={project.slug} project={project} language={language} onOpen={setActiveProject} />
           ))}
         </div>
       </div>
+
+      <ProjectDetailsModal project={activeProject} onClose={() => setActiveProject(null)} />
     </div>
   )
 }

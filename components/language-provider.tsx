@@ -14,17 +14,20 @@ const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>('en')
+  const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
     const saved = window.localStorage.getItem('portfolio-language')
     if (saved === 'ar' || saved === 'en') setLanguage(saved)
+    setHydrated(true)
   }, [])
 
   useEffect(() => {
+    if (!hydrated) return
     window.localStorage.setItem('portfolio-language', language)
     document.documentElement.lang = language
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
-  }, [language])
+  }, [language, hydrated])
 
   const value = useMemo(() => ({ language, setLanguage, copy: getCopy(language) }), [language])
 
