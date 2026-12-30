@@ -1,4 +1,4 @@
-import { streamText } from 'ai'
+import { gateway, streamText } from 'ai'
 import { getChatInstructions } from '@/lib/portfolio-knowledge'
 
 // AI Gateway authentication is automatic on Vercel / v0 (OIDC).
@@ -60,36 +60,66 @@ function parseMessages(payload: unknown): ChatMessage[] | null {
   return parsed.slice(-MAX_MESSAGES)
 }
 
-function unavailable(message: string) {
-  console.error(`[portfolio-chat] ${message}`)
-  return Response.json({ error: 'The assistant is temporarily unavailable.' }, { status: 503 })
+function failureDetails(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error ?? 'Unknown provider error')
+  const statusCode =
+    error && typeof error === 'object' && 'statusCode' in error && typeof error.statusCode === 'number'
+      ? error.statusCode
+      : undefined
+
+  if (/billing|credit card|add a card|payment method/i.test(message)) {
+    return { code: 'provider_billing_required', status: 503, message }
+  }
+  if (statusCode === 429 || /rate.?limit|too many requests/i.test(message)) {
+    return { code: 'rate_limited', status: 429, message }
+  }
+  if (statusCode === 401 || statusCode === 403 || /invalid api key|unauthorized|authentication/i.test(message)) {
+    return { code: 'provider_authentication', status: 503, message }
+  }
+  if (statusCode === 400 || statusCode === 404 || /invalid model|model not found/i.test(message)) {
+    return { code: 'provider_configuration', status: 503, message }
+  }
+  if (/fetch failed|network|connection|timeout|timed out/i.test(message)) {
+    return { code: 'provider_unreachable', status: 503, message }
+  }
+  return { code: 'assistant_unavailable', status: 503, message }
+}
+
+function unavailable(error: unknown) {
+  const failure = failureDetails(error)
+  console.error('[portfolio-chat] provider request failed', {
+    code: failure.code,
+    status: failure.status,
+    message: failure.message,
+  })
+  return Response.json({ error: { code: failure.code } }, { status: failure.status })
 }
 
 export async function POST(request: Request) {
   if (isRateLimited(getClientKey(request))) {
-    return Response.json({ error: 'Too many requests. Please try again shortly.' }, { status: 429 })
+    return Response.json({ error: { code: 'rate_limited' } }, { status: 429 })
   }
 
   let payload: unknown
   try {
     payload = await request.json()
   } catch {
-    return Response.json({ error: 'Invalid request body.' }, { status: 400 })
+    return Response.json({ error: { code: 'invalid_request' } }, { status: 400 })
   }
 
   const messages = parseMessages(payload)
   if (!messages || messages.length === 0) {
-    return Response.json({ error: 'A question is required.' }, { status: 400 })
+    return Response.json({ error: { code: 'invalid_request' } }, { status: 400 })
   }
   if (messages[messages.length - 1].role !== 'user') {
-    return Response.json({ error: 'The last message must be a question.' }, { status: 400 })
+    return Response.json({ error: { code: 'invalid_request' } }, { status: 400 })
   }
 
   let streamError: unknown = null
   let result: ReturnType<typeof streamText>
   try {
     result = streamText({
-      model: process.env.AI_CHAT_MODEL || 'openai/gpt-5-mini',
+      model: gateway(process.env.AI_CHAT_MODEL || 'openai/gpt-5-mini'),
       instructions: getChatInstructions(),
       messages,
       maxOutputTokens: 700,

@@ -40,6 +40,8 @@ const CHAT_COPY: Record<
     close: string
     typing: string
     error: string
+    rateLimited: string
+    connectionError: string
     contactLink: string
     suggestionsTitle: string
     messagesLabel: string
@@ -55,6 +57,8 @@ const CHAT_COPY: Record<
     close: 'Close chat',
     typing: "Mohamed's AI Assistant is typing",
     error: "Sorry, I couldn't reach the assistant right now. Please try again in a moment.",
+    rateLimited: 'Too many questions at once. Please wait a moment and try again.',
+    connectionError: 'The assistant is having connection trouble. Please try again in a moment.',
     contactLink: 'Go to the contact page',
     suggestionsTitle: 'Suggested questions',
     messagesLabel: "Conversation with Mohamed's AI Assistant",
@@ -69,6 +73,8 @@ const CHAT_COPY: Record<
     close: 'إغلاق المحادثة',
     typing: 'المساعد الذكي لمحمد يكتب',
     error: 'عذرًا، تعذّر الوصول إلى المساعد الآن. يرجى المحاولة مرة أخرى بعد قليل.',
+    rateLimited: 'تم إرسال أسئلة كثيرة بسرعة. يرجى الانتظار قليلًا ثم المحاولة مجددًا.',
+    connectionError: 'يواجه المساعد مشكلة في الاتصال. يرجى المحاولة مرة أخرى بعد قليل.',
     contactLink: 'الانتقال إلى صفحة التواصل',
     suggestionsTitle: 'أسئلة مقترحة',
     messagesLabel: 'المحادثة مع المساعد الذكي لمحمد',
@@ -156,8 +162,15 @@ export function PortfolioChat() {
       })
 
       const contentType = response.headers.get('content-type') || ''
-      if (!response.ok || !response.body || !contentType.includes('text/plain')) {
-        throw new Error('request_failed')
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as
+          | { error?: { code?: unknown } }
+          | null
+        const code = typeof payload?.error?.code === 'string' ? payload.error.code : 'assistant_unavailable'
+        throw new Error(code)
+      }
+      if (!response.body || !contentType.includes('text/plain')) {
+        throw new Error('invalid_response')
       }
 
       const reader = response.body.getReader()
@@ -189,7 +202,10 @@ export function PortfolioChat() {
     } catch (requestError) {
       setMessages((previous) => previous.filter((message) => message.id !== assistantId))
       if (!(requestError instanceof Error && requestError.name === 'AbortError')) {
-        setError(errorTextRef.current)
+        const code = requestError instanceof Error ? requestError.message : 'assistant_unavailable'
+        if (code === 'rate_limited') setError(text.rateLimited)
+        else if (code === 'provider_unreachable') setError(text.connectionError)
+        else setError(errorTextRef.current)
       }
     } finally {
       sendingRef.current = false
