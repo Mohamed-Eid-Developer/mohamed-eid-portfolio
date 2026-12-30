@@ -1,23 +1,21 @@
-import { gateway, streamText } from 'ai'
+import { GoogleGenAI } from '@google/genai'
 import { getChatInstructions } from '@/lib/portfolio-knowledge'
 
-// AI Gateway authentication is automatic on Vercel / v0 (OIDC).
-// Optional environment overrides:
-//   AI_CHAT_MODEL       Gateway model ID (default: openai/gpt-5-mini)
-//   AI_GATEWAY_API_KEY  Gateway API key, if you prefer a key over OIDC
-
 export const maxDuration = 30
+
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite'
+const GEMINI_TIMEOUT_MS = 25_000
+const MAX_MESSAGES = 16
+const MAX_MESSAGE_LENGTH = 1200
+const MAX_REQUEST_SIZE = 100_000
+const RATE_LIMIT_WINDOW_MS = 60_000
+const RATE_LIMIT_MAX_REQUESTS = 15
+const rateLimitBuckets = new Map<string, { count: number; resetAt: number }>()
 
 type ChatMessage = {
   role: 'user' | 'assistant'
   content: string
 }
-
-const MAX_MESSAGES = 16
-const MAX_MESSAGE_LENGTH = 1200
-const RATE_LIMIT_WINDOW_MS = 60_000
-const RATE_LIMIT_MAX_REQUESTS = 15
-const rateLimitBuckets = new Map<string, { count: number; resetAt: number }>()
 
 function getClientKey(request: Request) {
   const forwardedFor = request.headers.get('x-forwarded-for')
@@ -44,55 +42,79 @@ function isRateLimited(key: string) {
 function parseMessages(payload: unknown): ChatMessage[] | null {
   if (!payload || typeof payload !== 'object' || !('messages' in payload)) return null
   const rawMessages = (payload as { messages?: unknown }).messages
-  if (!Array.isArray(rawMessages)) return null
+  if (!Array.isArray(rawMessages) || rawMessages.length === 0) return null
 
   const parsed: ChatMessage[] = []
   for (const item of rawMessages) {
-    if (!item || typeof item !== 'object') continue
+    if (!item || typeof item !== 'object') return null
     const { role, content } = item as { role?: unknown; content?: unknown }
-    if (role !== 'user' && role !== 'assistant') continue
-    if (typeof content !== 'string') continue
-    const text = content.trim().slice(0, MAX_MESSAGE_LENGTH)
-    if (!text) continue
+    if ((role !== 'user' && role !== 'assistant') || typeof content !== 'string') return null
+    const text = content.trim()
+    if (!text || text.length > MAX_MESSAGE_LENGTH) return null
     parsed.push({ role, content: text })
   }
 
-  return parsed.slice(-MAX_MESSAGES)
+  const recentMessages = parsed.slice(-MAX_MESSAGES)
+  return recentMessages[recentMessages.length - 1]?.role === 'user' ? recentMessages : null
+}
+
+function getProviderStatus(error: unknown) {
+  if (!error || typeof error !== 'object') return undefined
+  const candidate = error as { status?: unknown; statusCode?: unknown }
+  if (typeof candidate.status === 'number') return candidate.status
+  if (typeof candidate.statusCode === 'number') return candidate.statusCode
+  return undefined
+}
+
+function getProviderMessage(error: unknown) {
+  return error instanceof Error ? error.message.toLowerCase() : ''
 }
 
 function failureDetails(error: unknown) {
-  const message = error instanceof Error ? error.message : String(error ?? 'Unknown provider error')
-  const statusCode =
-    error && typeof error === 'object' && 'statusCode' in error && typeof error.statusCode === 'number'
-      ? error.statusCode
-      : undefined
+  const message = getProviderMessage(error)
+  const status = getProviderStatus(error)
 
-  if (/billing|credit card|add a card|payment method/i.test(message)) {
-    return { code: 'provider_billing_required', status: 503, message }
+  if (/quota|resource.?exhausted|billing|exceeded.*limit/.test(message)) {
+    return { code: 'quota_exceeded', status: 503 }
   }
-  if (statusCode === 429 || /rate.?limit|too many requests/i.test(message)) {
-    return { code: 'rate_limited', status: 429, message }
+  if (status === 429 || /rate.?limit|too many requests/.test(message)) {
+    return { code: 'rate_limited', status: 429 }
   }
-  if (statusCode === 401 || statusCode === 403 || /invalid api key|unauthorized|authentication/i.test(message)) {
-    return { code: 'provider_authentication', status: 503, message }
+  if (status === 401 || status === 403 || /invalid api key|api key not valid|unauthorized|authentication/.test(message)) {
+    return { code: 'invalid_api_key', status: 503 }
   }
-  if (statusCode === 400 || statusCode === 404 || /invalid model|model not found/i.test(message)) {
-    return { code: 'provider_configuration', status: 503, message }
+  if (status === 404 || /unsupported model|invalid model|model not found|not found.*model/.test(message)) {
+    return { code: 'unsupported_model', status: 503 }
   }
-  if (/fetch failed|network|connection|timeout|timed out/i.test(message)) {
-    return { code: 'provider_unreachable', status: 503, message }
+  if (/fetch failed|network|connection|timeout|timed out|econnreset|enotfound|etimedout/.test(message)) {
+    return { code: 'provider_unreachable', status: 503 }
   }
-  return { code: 'assistant_unavailable', status: 503, message }
+  if (typeof status === 'number' && status >= 500) {
+    return { code: 'provider_unavailable', status: 503 }
+  }
+  return { code: 'assistant_unavailable', status: 503 }
 }
 
 function unavailable(error: unknown) {
   const failure = failureDetails(error)
-  console.error('[portfolio-chat] provider request failed', {
+  console.error('[portfolio-chat] Gemini request failed', {
     code: failure.code,
-    status: failure.status,
-    message: failure.message,
+    status: getProviderStatus(error) ?? failure.status,
   })
   return Response.json({ error: { code: failure.code } }, { status: failure.status })
+}
+
+function buildGeminiContents(messages: ChatMessage[]) {
+  return messages.reduce<Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }>>((contents, message) => {
+    const role = message.role === 'assistant' ? 'model' : 'user'
+    const previous = contents[contents.length - 1]
+    if (previous?.role === role) {
+      previous.parts[0].text += `\n\n${message.content}`
+    } else {
+      contents.push({ role, parts: [{ text: message.content }] })
+    }
+    return contents
+  }, [])
 }
 
 export async function POST(request: Request) {
@@ -100,86 +122,63 @@ export async function POST(request: Request) {
     return Response.json({ error: { code: 'rate_limited' } }, { status: 429 })
   }
 
+  const apiKey = process.env.GEMINI_API_KEY?.trim()
+  if (!apiKey) {
+    return Response.json({ error: { code: 'configuration_missing' } }, { status: 503 })
+  }
+
+  const configuredModel = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL
+  if (!/^[a-zA-Z0-9._-]{1,128}$/.test(configuredModel)) {
+    return Response.json({ error: { code: 'unsupported_model' } }, { status: 503 })
+  }
+
+  const contentLength = Number(request.headers.get('content-length') || 0)
+  if (contentLength > MAX_REQUEST_SIZE) {
+    return Response.json({ error: { code: 'invalid_request' } }, { status: 413 })
+  }
+
   let payload: unknown
   try {
-    payload = await request.json()
+    const body = await request.text()
+    if (body.length > MAX_REQUEST_SIZE) {
+      return Response.json({ error: { code: 'invalid_request' } }, { status: 413 })
+    }
+    payload = JSON.parse(body)
   } catch {
     return Response.json({ error: { code: 'invalid_request' } }, { status: 400 })
   }
 
   const messages = parseMessages(payload)
-  if (!messages || messages.length === 0) {
-    return Response.json({ error: { code: 'invalid_request' } }, { status: 400 })
-  }
-  if (messages[messages.length - 1].role !== 'user') {
+  if (!messages) {
     return Response.json({ error: { code: 'invalid_request' } }, { status: 400 })
   }
 
-  let streamError: unknown = null
-  let result: ReturnType<typeof streamText>
   try {
-    result = streamText({
-      model: gateway(process.env.AI_CHAT_MODEL || 'openai/gpt-5-mini'),
-      instructions: getChatInstructions(),
-      messages,
-      maxOutputTokens: 700,
-      abortSignal: request.signal,
-      onError: ({ error }) => {
-        streamError = error
+    const gemini = new GoogleGenAI({
+      apiKey,
+      httpOptions: { timeout: GEMINI_TIMEOUT_MS },
+    })
+    const response = await gemini.models.generateContent({
+      model: configuredModel,
+      contents: buildGeminiContents(messages),
+      config: {
+        systemInstruction: getChatInstructions(),
+        maxOutputTokens: 700,
+      },
+    })
+
+    const text = response.text?.trim()
+    if (!text) return unavailable(new Error('empty model response'))
+
+    return new Response(text, {
+      status: 200,
+      headers: {
+        'Cache-Control': 'no-store',
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Content-Type-Options': 'nosniff',
       },
     })
   } catch (error) {
-    return unavailable(`request failed: ${error instanceof Error ? error.message : String(error)}`)
+    return unavailable(error)
   }
-
-  // Wait for the first token (or failure) before committing to a streaming response,
-  // so Gateway/authentication problems surface as a real HTTP error instead of an empty stream.
-  const iterator = result.textStream[Symbol.asyncIterator]()
-  let first: IteratorResult<string>
-  try {
-    first = await iterator.next()
-  } catch (error) {
-    return unavailable(`stream failed: ${error instanceof Error ? error.message : String(error)}`)
-  }
-
-  if (streamError || first.done || !first.value) {
-    void iterator.return?.()
-    return unavailable(
-      `no output: ${streamError instanceof Error ? streamError.message : streamError ? String(streamError) : 'empty response'}`,
-    )
-  }
-
-  const encoder = new TextEncoder()
-  const firstChunk = first.value
-
-  const body = new ReadableStream<Uint8Array>({
-    start(controller) {
-      controller.enqueue(encoder.encode(firstChunk))
-      void (async () => {
-        try {
-          while (true) {
-            const next = await iterator.next()
-            if (next.done) break
-            if (next.value) controller.enqueue(encoder.encode(next.value))
-          }
-          controller.close()
-        } catch (error) {
-          console.error(`[portfolio-chat] stream interrupted: ${error instanceof Error ? error.message : String(error)}`)
-          controller.error(error)
-        }
-      })()
-    },
-    cancel() {
-      void iterator.return?.()
-    },
-  })
-
-  return new Response(body, {
-    status: 200,
-    headers: {
-      'Cache-Control': 'no-store',
-      'Content-Type': 'text/plain; charset=utf-8',
-      'X-Content-Type-Options': 'nosniff',
-    },
-  })
 }

@@ -42,6 +42,11 @@ const CHAT_COPY: Record<
     error: string
     rateLimited: string
     connectionError: string
+    configurationError: string
+    authenticationError: string
+    modelError: string
+    quotaExceeded: string
+    providerUnavailable: string
     contactLink: string
     suggestionsTitle: string
     messagesLabel: string
@@ -59,6 +64,11 @@ const CHAT_COPY: Record<
     error: "Sorry, I couldn't reach the assistant right now. Please try again in a moment.",
     rateLimited: 'Too many questions at once. Please wait a moment and try again.',
     connectionError: 'The assistant is having connection trouble. Please try again in a moment.',
+    configurationError: 'The assistant is temporarily unavailable. Please let Mohamed know the chatbot needs configuration.',
+    authenticationError: 'The assistant is temporarily unavailable. Please try again later.',
+    modelError: 'The assistant is temporarily unavailable. Please try again later.',
+    quotaExceeded: 'The assistant has reached its current usage limit. Please try again later.',
+    providerUnavailable: 'The assistant is temporarily unavailable. Please try again in a moment.',
     contactLink: 'Go to the contact page',
     suggestionsTitle: 'Suggested questions',
     messagesLabel: "Conversation with Mohamed's AI Assistant",
@@ -75,6 +85,11 @@ const CHAT_COPY: Record<
     error: 'عذرًا، تعذّر الوصول إلى المساعد الآن. يرجى المحاولة مرة أخرى بعد قليل.',
     rateLimited: 'تم إرسال أسئلة كثيرة بسرعة. يرجى الانتظار قليلًا ثم المحاولة مجددًا.',
     connectionError: 'يواجه المساعد مشكلة في الاتصال. يرجى المحاولة مرة أخرى بعد قليل.',
+    configurationError: 'المساعد غير متاح مؤقتًا. يرجى إبلاغ محمد بأن المساعد يحتاج إلى الإعداد.',
+    authenticationError: 'المساعد غير متاح مؤقتًا. يرجى المحاولة مرة أخرى لاحقًا.',
+    modelError: 'المساعد غير متاح مؤقتًا. يرجى المحاولة مرة أخرى لاحقًا.',
+    quotaExceeded: 'وصل المساعد إلى حد الاستخدام الحالي. يرجى المحاولة مرة أخرى لاحقًا.',
+    providerUnavailable: 'المساعد غير متاح مؤقتًا. يرجى المحاولة مرة أخرى بعد قليل.',
     contactLink: 'الانتقال إلى صفحة التواصل',
     suggestionsTitle: 'أسئلة مقترحة',
     messagesLabel: 'المحادثة مع المساعد الذكي لمحمد',
@@ -205,6 +220,11 @@ export function PortfolioChat() {
         const code = requestError instanceof Error ? requestError.message : 'assistant_unavailable'
         if (code === 'rate_limited') setError(text.rateLimited)
         else if (code === 'provider_unreachable') setError(text.connectionError)
+        else if (code === 'configuration_missing') setError(text.configurationError)
+        else if (code === 'invalid_api_key') setError(text.authenticationError)
+        else if (code === 'unsupported_model') setError(text.modelError)
+        else if (code === 'quota_exceeded') setError(text.quotaExceeded)
+        else if (code === 'provider_unavailable') setError(text.providerUnavailable)
         else setError(errorTextRef.current)
       }
     } finally {
