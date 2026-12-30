@@ -49,6 +49,27 @@ export function HomeView() {
         </div>
       </section>
 
+      <section className="section-wrap home-section home-intro">
+        <SectionLabel>{ui.homeIntroLabel}</SectionLabel>
+        <div className="home-intro-row">
+          <h2>{ui.homeIntroTitle}</h2>
+          <div>
+            <p>{copy.aboutText}</p>
+            <div className="home-links">
+              <Link className="text-link" href="/about">
+                {ui.moreAbout} <ArrowUpRight size={15} />
+              </Link>
+              <Link className="text-link" href="/experience">
+                {copy.activitiesLabel} <ArrowUpRight size={15} />
+              </Link>
+              <Link className="text-link" href="/contact">
+                {ui.getInTouch} <ArrowUpRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section-wrap home-section home-featured">
         <div className="section-heading">
           <div>
@@ -82,27 +103,6 @@ export function HomeView() {
           <Link className="text-link" href="/skills">
             {ui.viewAllSkills} <ArrowUpRight size={15} />
           </Link>
-        </div>
-      </section>
-
-      <section className="section-wrap home-section home-intro">
-        <SectionLabel>{ui.homeIntroLabel}</SectionLabel>
-        <div className="home-intro-row">
-          <h2>{ui.homeIntroTitle}</h2>
-          <div>
-            <p>{copy.aboutText}</p>
-            <div className="home-links">
-              <Link className="text-link" href="/about">
-                {ui.moreAbout} <ArrowUpRight size={15} />
-              </Link>
-              <Link className="text-link" href="/experience">
-                {copy.activitiesLabel} <ArrowUpRight size={15} />
-              </Link>
-              <Link className="text-link" href="/contact">
-                {ui.getInTouch} <ArrowUpRight size={15} />
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 
