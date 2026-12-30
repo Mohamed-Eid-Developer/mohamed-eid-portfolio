@@ -3,7 +3,7 @@ import { getChatInstructions } from '@/lib/portfolio-knowledge'
 
 export const maxDuration = 30
 
-const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite'
+const DEFAULT_GEMINI_MODEL = 'gemini-3.1-flash-lite'
 const GEMINI_TIMEOUT_MS = 25_000
 const MAX_MESSAGES = 16
 const MAX_MESSAGE_LENGTH = 1200
